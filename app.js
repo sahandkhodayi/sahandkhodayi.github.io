@@ -1,7 +1,6 @@
 /* ============================================================
    app.js — Sahand Khodayi
    Routes: home, lab, projects, projects/<slug>, about.
-   Orphans: people, forum, news, discover.
    ============================================================ */
 const { SITE, PROJECTS } = window;
 const MEDIA = window.MEDIA || {};
@@ -9,12 +8,8 @@ const app = document.getElementById('app');
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 const route = () => (location.hash.replace(/^#\/?/, '').split('/')[0] || 'home');
-const subroute = () => {
-  const parts = location.hash.replace(/^#\/?/, '').split('/');
-  return parts[1] || '';
-};
+const subroute = () => (location.hash.replace(/^#\/?/, '').split('/')[1] || '');
 const project = slug => PROJECTS.find(p => p.slug === slug);
-const GITHUB_REPO = 'sahandkhodayi/sahandkhodayi.github.io';
 
 /* ============================================================
    VIEWS
@@ -34,25 +29,31 @@ function Home(){
       </div>
     </section>
 
-    <section class="feature-grid">
-      <div class="feature feature-big">
-        <span class="label">featured</span>
+    <section class="home-block">
+      <div class="hb-label">profile</div>
+      <div>
+        <h2>Who is Sahand?</h2>
+        <p>AI / ML · mathematics · C / systems. Short version: I take things apart to see how they work, then try to rebuild them so other people can play with them too.</p>
+      </div>
+      <a class="hb-action" href="#/about">read about →</a>
+    </section>
+
+    <section class="home-block">
+      <div class="hb-label">featured</div>
+      <div>
         <h2>${esc(featured.title)}</h2>
-        <p>${esc(featured.tagline)}</p>
-        <a href="#/lab">play with it →</a>
+        <p>${esc(featured.question)}</p>
       </div>
-      <div class="feature accent">
-        <span class="label">the lab</span>
-        <h2>Four demos.<br>Four projects.</h2>
-        <p>Interactive versions of everything I've built — no build step, runs in your browser.</p>
-        <a href="#/lab">open the lab →</a>
+      <a class="hb-action" href="#/lab">play with the CNN →</a>
+    </section>
+
+    <section class="home-block">
+      <div class="hb-label">writeups</div>
+      <div>
+        <h2>Four projects. Four questions.</h2>
+        <p>Every project page is: what was the question → what did you build → what broke → what did you learn.</p>
       </div>
-      <div class="feature">
-        <span class="label">projects</span>
-        <h2>Long-form writeups.</h2>
-        <p>The design decisions, the pipeline, and what broke along the way.</p>
-        <a href="#/projects">see the projects →</a>
-      </div>
+      <a class="hb-action" href="#/projects">read the writeups →</a>
     </section>
   </div></div>`;
 }
@@ -61,7 +62,7 @@ function Lab(){
   return `<div class="page"><div class="wrap">
     <div class="big-title">
       <h1>Touch the<br><em>machinery.</em></h1>
-      <p>Each demo is a playable version of a real project. Same pipeline, running in your browser.</p>
+      <p>Each demo is a playable reconstruction of a real project. Labels tell you whether the math is running for real or is a visualization.</p>
     </div>
     <div id="lab-mounts"></div>
   </div></div>`;
@@ -77,7 +78,7 @@ function Projects(){
       ${PROJECTS.map(p => `
         <a class="card" href="#/projects/${p.slug}">
           <div class="card-top"><span>${esc(p.title)}</span><span class="card-arrow">↗</span></div>
-          <p>${esc(p.tagline)}</p>
+          <p>${esc(p.question)}</p>
           <span class="small-link">read more →</span>
         </a>
       `).join('')}
@@ -90,7 +91,7 @@ function renderMedia(slug){
   if (!items.length) return '';
   return `
     <section class="project-media">
-      <h3>:: media</h3>
+      <h3>media</h3>
       <div class="media-grid">
         ${items.map(m => {
           if (m.type === 'video'){
@@ -124,6 +125,7 @@ function ProjectDetail(slug){
       <a href="#/projects" class="back-link">← projects</a>
       <span class="label">${esc(p.id)} · ${esc(p.status)}</span>
       <h1>${esc(p.title)}</h1>
+      <div class="question-lead">${esc(p.question)}</div>
       <p class="lead">${esc(p.blurb)}</p>
       <div class="tags">${p.tags.map(t => `<span>${esc(t)}</span>`).join('')}</div>
 
@@ -131,11 +133,11 @@ function ProjectDetail(slug){
 
       <div class="detail-grid">
         <div>
-          <h3>:: the pipeline</h3>
+          <h3>the pipeline</h3>
           ${p.spec.map(x => `<div class="step"><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join('')}
         </div>
         <div>
-          <h3>:: what you can try</h3>
+          <h3>what you can try</h3>
           ${p.experiments.map(e => `
             <div class="experiment-row">
               <b>${esc(e.title)}</b>
@@ -148,11 +150,11 @@ function ProjectDetail(slug){
 
       <div class="detail-grid">
         <div>
-          <h3>:: questions</h3>
+          <h3>questions</h3>
           ${p.questions.map((q,i) => `<div class="question"><span>Q0${i+1}</span>${esc(q)}</div>`).join('')}
         </div>
         <div>
-          <h3>:: source</h3>
+          <h3>source</h3>
           <p class="dim">Everything above is real. The source lives on GitHub.</p>
           <a class="pill hot" href="https://${esc(p.source)}" target="_blank" rel="noopener">open source ↗</a>
         </div>
@@ -165,8 +167,8 @@ function About(){
   return `<div class="page"><div class="wrap">
     <div class="portfolio">
       <span class="label">about</span>
-      <h1>SAHAND<br><em>KHODAYI</em></h1>
-      <p class="lead">AI / ML · mathematics · C / systems</p>
+      <h1>SAHAND<br><em>KHODAIE</em></h1>
+      <p class="lead">AI / ML · Computer Vision · low level / systems</p>
       <p class="bio">I build things to understand how they work — from neural networks and mathematical ideas down to the C code and systems underneath them. This site is where that work becomes playable.</p>
       <div class="portfolio-actions">
         <a class="pill hot" href="https://github.com/sahandkhodayi" target="_blank" rel="noopener">github ↗</a>
@@ -174,7 +176,7 @@ function About(){
         <a class="pill" href="#/projects">projects</a>
       </div>
       <div class="portfolio-work">
-        <h2>:: selected work</h2>
+        <h2>selected work</h2>
         ${PROJECTS.map(p => `
           <a href="#/projects/${p.slug}">
             <span>${esc(p.id)}</span>
@@ -184,73 +186,6 @@ function About(){
           </a>
         `).join('')}
       </div>
-    </div>
-  </div></div>`;
-}
-
-/* ---- orphan routes: exist but not linked anywhere ---- */
-function People(){
-  return `<div class="page"><div class="wrap">
-    <div class="big-title">
-      <h1>Not followers.<br><em>Participants.</em></h1>
-      <p>you found the back room. no one's here yet.</p>
-      <div class="hero-actions">
-        <a class="pill" href="https://github.com/${GITHUB_REPO}/issues" target="_blank" rel="noopener">registry ↗</a>
-      </div>
-    </div>
-    <div id="member-list" class="member-list"><div class="loading">loading…</div></div>
-  </div></div>`;
-}
-async function loadPeople(){
-  const root = document.getElementById('member-list');
-  if (!root) return;
-  try {
-    const res = await fetch(`https://api.github.com/repos/${GITHUB_REPO}/issues?state=open&per_page=100`);
-    if (!res.ok) throw new Error('api');
-    const issues = await res.json();
-    const members = issues.filter(i => i.title.toUpperCase().startsWith('[JOIN]') && !i.pull_request);
-    if (!members.length){
-      root.innerHTML = `<div class="empty-members"><b>empty.</b><span>no one's joined yet.</span></div>`;
-      return;
-    }
-    root.innerHTML = `
-      <div class="member-head"><span>${members.length} participant${members.length === 1 ? '' : 's'}</span></div>
-      <div class="members">
-        ${members.map(i => `
-          <a class="member" href="${esc(i.user.html_url)}" target="_blank" rel="noopener">
-            <img src="${esc(i.user.avatar_url)}" alt="">
-            <div><b>${esc(i.user.login)}</b><span>via github</span></div>
-          </a>
-        `).join('')}
-      </div>`;
-  } catch(e){
-    root.innerHTML = `<div class="empty-members"><b>asleep.</b><span>couldn't reach github.</span></div>`;
-  }
-}
-
-function Forum(){
-  return `<div class="page"><div class="wrap">
-    <div class="big-title">
-      <h1>You're early.</h1>
-      <p>no forum yet. when there is, it'll live here.</p>
-    </div>
-  </div></div>`;
-}
-
-function News(){
-  return `<div class="page"><div class="wrap">
-    <div class="big-title">
-      <h1>No feed.</h1>
-      <p>that's the point.</p>
-    </div>
-  </div></div>`;
-}
-
-function Discover(){
-  return `<div class="page"><div class="wrap">
-    <div class="big-title">
-      <h1>Wander.</h1>
-      <p>everything worth finding is one click away from the lab.</p>
     </div>
   </div></div>`;
 }
@@ -271,18 +206,12 @@ function render(){
       lab: Lab,
       projects: Projects,
       about: About,
-      people: People,
-      forum: Forum,
-      news: News,
-      discover: Discover,
     }[r] || Home;
   }
 
   app.innerHTML = view();
   document.querySelectorAll('nav a').forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#/' + r));
   window.scrollTo(0, 0);
-  if (r === 'people') loadPeople();
-  startUptime();
   startClock();
 
   if (r === 'lab'){
@@ -291,24 +220,8 @@ function render(){
 }
 
 /* ============================================================
-   UPTIME + CLOCK
+   CLOCK
    ============================================================ */
-const SESSION_START = Date.now();
-let uptimeHandle = null;
-function startUptime(){
-  const el = document.getElementById('uptime');
-  if (!el) return;
-  if (uptimeHandle) clearInterval(uptimeHandle);
-  const tick = () => {
-    const s = Math.floor((Date.now() - SESSION_START) / 1000);
-    const hh = String(Math.floor(s / 3600)).padStart(2, '0');
-    const mm = String(Math.floor((s % 3600) / 60)).padStart(2, '0');
-    const ss = String(s % 60).padStart(2, '0');
-    el.textContent = `${hh}:${mm}:${ss}`;
-  };
-  tick();
-  uptimeHandle = setInterval(tick, 1000);
-}
 function startClock(){
   const el = document.getElementById('clock');
   if (!el) return;
@@ -326,15 +239,15 @@ function startClock(){
    COMMAND PALETTE
    ============================================================ */
 const CMDS = [
-  { cmd: 'home',     desc: 'go home',                action: () => location.hash = '#/' },
-  { cmd: 'lab',      desc: 'the four demos',         action: () => location.hash = '#/lab' },
-  { cmd: 'projects', desc: 'writeups',               action: () => location.hash = '#/projects' },
-  { cmd: 'about',    desc: 'who made this',          action: () => location.hash = '#/about' },
-  { cmd: 'github',   desc: 'open github',            action: () => window.open('https://github.com/sahandkhodayi', '_blank') },
-  { cmd: 'theme',    desc: 'toggle larp mode  (k)',  action: () => { const e = new KeyboardEvent('keydown', {key:'k', bubbles:true}); document.dispatchEvent(e); } },
-  { cmd: 'breach',   desc: 'run the breach game',    action: () => window.__larpBreach && window.__larpBreach() },
-  { cmd: 'shutdown', desc: 'halt the session',       action: () => window.__larpShutdown && window.__larpShutdown() },
-  { cmd: 'reload',   desc: 'reload',                 action: () => location.reload() },
+  { cmd: 'home',     desc: 'go home',           action: () => location.hash = '#/' },
+  { cmd: 'lab',      desc: 'the four demos',    action: () => location.hash = '#/lab' },
+  { cmd: 'projects', desc: 'writeups',          action: () => location.hash = '#/projects' },
+  { cmd: 'about',    desc: 'who made this',     action: () => location.hash = '#/about' },
+  { cmd: 'github',   desc: 'open github',       action: () => window.open('https://github.com/sahandkhodayi', '_blank') },
+  { cmd: 'theme',    desc: 'toggle LARP mode',  action: () => { const e = new KeyboardEvent('keydown', {key:'k', bubbles:true}); document.dispatchEvent(e); } },
+  { cmd: 'breach',   desc: 'run the breach game', action: () => window.__larpBreach && window.__larpBreach() },
+  { cmd: 'shutdown', desc: 'halt the session',  action: () => window.__larpShutdown && window.__larpShutdown() },
+  { cmd: 'reload',   desc: 'reload',            action: () => location.reload() },
 ];
 
 let palIdx = 0, palFiltered = CMDS;

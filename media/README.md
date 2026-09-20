@@ -1,19 +1,11 @@
-# media
+# Sahand Khodayi
 
-Drop images and videos for each project into the matching folder.
-Then open `media.js` in the repo root and add an entry to the
-corresponding array. Nothing shows on the site until you add it.
+Personal technical playground. Projects become things you can touch, break, and understand.
 
-## Supported types
+**Live:** https://sahandkhodayi.github.io/
 
-{ "type": "image", "src": "media/number-guesser/drawing.png", "caption": "drawing a 7" }
-{ "type": "video", "src": "media/number-guesser/inference.mp4", "caption": "C inference", "poster": "media/number-guesser/thumb.png" }
+---
 
-## Folder names must match the project slug
+## What this is
 
-- number-guesser
-- nn-from-scratch
-- ml-models-from-scratch
-- math-network
-
-Keep filenames lowercase, no spaces. Use dashes if needed.
+A small static site where I make the ML and systems work I'm doing interactive. The whole site loads as plain HTML/CSS/JS — no framework, no build step, no backend.

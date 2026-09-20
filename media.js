@@ -9,7 +9,7 @@ window.MEDIA = {
     // { type: 'video', src: 'media/number-guesser/inference.mp4', caption: 'C inference in action' },
   ],
   'nn-from-scratch': [
-    // { type: 'image', src: 'media/nn-from-scratch/training.png', caption: 'training loss over epochs' },
+     { type: 'image', src: 'media/nn-from-scratch/gui2 (1).jpg', caption: 'training loss over epochs' },
   ],
   'ml-models-from-scratch': [
     // { type: 'image', src: 'media/ml-models-from-scratch/boundary.png', caption: 'decision boundary' },
