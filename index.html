@@ -731,6 +731,8 @@ canvas#network.reveal{opacity:1;pointer-events:auto}
    ============================================================ */
 const RELEASE = new Date('2026-09-23T00:00:00+03:30').getTime();
 const START   = RELEASE - 12 * 86400000;
+const TIMER_PAUSED = true;
+const PAUSED_REMAINING = { days: 12, hours: 0, mins: 0, secs: 0 };
 const pad     = n => String(Math.max(0, n)).padStart(2, '0');
 const reduce  = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = id => document.getElementById(id);
@@ -748,6 +750,21 @@ const rSig = $('rSig'), rUp = $('rUp');
    COUNTDOWN
    ============================================================ */
 function tick() {
+  if (TIMER_PAUSED) {
+    tDays.textContent = PAUSED_REMAINING.days;
+    tHours.textContent = pad(PAUSED_REMAINING.hours);
+    tMins.textContent = pad(PAUSED_REMAINING.mins);
+    tSecs.textContent = pad(PAUSED_REMAINING.secs);
+    hdDays.textContent = pad(PAUSED_REMAINING.days);
+    hdHours.textContent = pad(PAUSED_REMAINING.hours);
+    hdMins.textContent = pad(PAUSED_REMAINING.mins);
+    hdSecs.textContent = pad(PAUSED_REMAINING.secs);
+    pctEl.textContent = 'PAUSED';
+    pfill.style.width = '0%';
+    tStatus.textContent = 'PAUSED';
+    return;
+  }
+
   const now = Date.now();
   const d   = RELEASE - now;
 
