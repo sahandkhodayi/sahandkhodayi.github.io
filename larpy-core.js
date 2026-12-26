@@ -29,6 +29,7 @@
     const resetButton = document.getElementById("larpy-core-reset");
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let renderer = null;
+    let paletteObserver = null;
     let animationId = 0;
     let resizeObserver = null;
     let visibilityObserver = null;
@@ -54,7 +55,7 @@
       controller.destroyed = true;
       stopAnimation();
       resizeObserver?.disconnect();
-      paletteObserver.disconnect();
+      paletteObserver?.disconnect();
       visibilityObserver?.disconnect();
       document.removeEventListener("visibilitychange", visibilityHandler);
       if (renderer) {
@@ -149,7 +150,7 @@
         });
         renderer.render(scene, camera);
       };
-      const paletteObserver = new MutationObserver(applyCorePalette);
+      paletteObserver = new MutationObserver(applyCorePalette);
       paletteObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
       applyCorePalette();
 
