@@ -1695,3 +1695,49 @@ html.larp-mode .page-heading{
   border-color:rgba(168,85,247,.2)!important;
 }
 html.larp-mode .page-heading>p{color:#cbb9dc!important}
+
+
+/* Real route transition: fade the outgoing view, then settle the incoming page. */
+#app.route-leave{
+  opacity:0!important;
+  filter:blur(5px)!important;
+  transform:translate3d(0,10px,0) scale(.996)!important;
+  transition:opacity .14s ease,filter .14s ease,transform .14s ease!important;
+  pointer-events:none;
+}
+#app.route-enter>.page{
+  animation:app-route-enter .66s cubic-bezier(.16,.76,.24,1) both!important;
+}
+#app.route-enter>.research-page{
+  animation:research-route-enter .88s cubic-bezier(.16,.76,.24,1) both!important;
+}
+#app.route-enter>.research-page>.research-wrap>.paper-sheet{
+  animation:research-sheet-arrive .9s cubic-bezier(.16,.76,.24,1) .08s both!important;
+}
+#app.route-enter>.research-page:before{
+  animation:research-top-glow 1.45s ease-out .12s both!important;
+}
+@keyframes app-route-enter{
+  0%{opacity:0;transform:translate3d(0,19px,0) scale(.992);filter:blur(5px)}
+  60%{opacity:1;filter:blur(0)}
+  100%{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0)}
+}
+@media(prefers-reduced-motion:reduce){
+  #app.route-leave{opacity:1!important;filter:none!important;transform:none!important;transition:none!important}
+  #app.route-enter>.page{animation:none!important}
+}
+
+
+/* Keep a minimal Research route fade even when the OS asks for reduced motion. */
+#app.route-leave-reduced{
+  opacity:.45!important;
+  transition:opacity .085s ease!important;
+  pointer-events:none;
+}
+#app.route-enter-reduced>.research-page{
+  animation:research-reduced-fade .22s ease-out both!important;
+}
+@keyframes research-reduced-fade{
+  from{opacity:.55}
+  to{opacity:1}
+}
