@@ -1726,3 +1726,18 @@ html.larp-mode .page-heading>p{color:#cbb9dc!important}
   #app.route-leave{opacity:1!important;filter:none!important;transform:none!important;transition:none!important}
   #app.route-enter>.page{animation:none!important}
 }
+
+
+/* Keep a minimal Research route fade even when the OS asks for reduced motion. */
+#app.route-leave-reduced{
+  opacity:.45!important;
+  transition:opacity .085s ease!important;
+  pointer-events:none;
+}
+#app.route-enter-reduced>.research-page{
+  animation:research-reduced-fade .22s ease-out both!important;
+}
+@keyframes research-reduced-fade{
+  from{opacity:.55}
+  to{opacity:1}
+}
