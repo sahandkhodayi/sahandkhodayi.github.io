@@ -15,7 +15,7 @@ const project = slug => PROJECTS.find(p => p.slug === slug);
    VIEWS
    ============================================================ */
 function Home(){
-  const featured=PROJECTS[0], count=String(PROJECTS.length).padStart(2,'0');
+  const featured=PROJECTS.find(p=>p.slug==='larpy')||PROJECTS[0], count=String(PROJECTS.length).padStart(2,'0');
   return `<div class="page"><div class="wrap">
     <section class="home">
       <div class="hero-top"><span class="eyebrow">LARPSOCIETY / FIELD NOTES</span><span class="hero-state"><i></i> OPEN SYSTEM</span></div>
@@ -211,23 +211,6 @@ document.addEventListener('click', e => {
   if (e.target === pal) closePalette();
 });
 
-/* ============================================================
-   MOBILE MENU
-   ============================================================ */
-document.addEventListener('click', e => {
-  const btn = e.target.closest('#menu');
-  const nav = document.getElementById('nav');
-  if (btn && nav){
-    const open = nav.classList.toggle('open');
-    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-  }
-  if (e.target.closest('#nav a')){
-    document.getElementById('nav')?.classList.remove('open');
-  }
-});
 
-/* ============================================================
-   BOOT
-   ============================================================ */
 window.addEventListener('hashchange', render);
 render();
