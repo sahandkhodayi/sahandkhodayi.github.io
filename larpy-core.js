@@ -1,6 +1,24 @@
 (() => {
   let activeController = null;
 
+async function loadThreeEngine() {
+  const sources = [
+    "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "https://esm.sh/three@0.170.0?bundle",
+    "https://unpkg.com/three@0.170.0/build/three.module.js"
+  ];
+  let lastError = null;
+  for (const source of sources) {
+    try {
+      return await import(source);
+    } catch (error) {
+      lastError = error;
+      console.warn("Three.js source unavailable:", source, error);
+    }
+  }
+  throw lastError || new Error("No Three.js source could be loaded");
+}
+
   async function initLarpyCore() {
     const stage = document.getElementById("larpy-core-stage");
 
@@ -18,6 +36,7 @@
       destroy() {}
     };
     activeController = controller;
+    stage.classList.remove("is-error");
     stage.dataset.state = "loading";
 
     const canvas = document.createElement("canvas");
@@ -70,7 +89,7 @@
     try {
       // The pinned Three.js import is isolated here. If the CDN or WebGL fails,
       // the built-in SVG remains visible and the rest of the portfolio still works.
-      const THREE = await import("https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js");
+      const THREE = await loadThreeEngine();
       if (controller.destroyed || !stage.isConnected) {
         controller.destroy();
         return;
@@ -473,13 +492,44 @@
       canvas.addEventListener("webglcontextlost", (event) => {
         event.preventDefault();
         controller.destroy();
+        if (stage.isConnected) {
+          stage.classList.add("is-error");
+          stage.dataset.state = "error";
+          const status = document.createElement("div");
+          status.className = "core-render-status";
+          status.textContent = "GRAPHICS CONTEXT LOST · RELOAD TO RESTART";
+          status.setAttribute("role", "status");
+          stage.appendChild(status);
+        }
       }, { once: true });
     } catch (error) {
-      console.warn("L.A.R.P.Y. 3D core unavailable; showing static fallback.", error);
+      console.error("L.A.R.P.Y. 3D core could not initialize.", error);
       controller.destroy();
+      if (stage.isConnected) {
+        stage.classList.add("is-error");
+        stage.dataset.state = "error";
+        const status = document.createElement("div");
+        status.className = "core-render-status";
+        status.textContent = "3D ENGINE UNAVAILABLE · CHECK WEBGL / CONNECTION";
+        status.setAttribute("role", "status");
+        stage.appendChild(status);
+      }
     }
   }
 
   window.initLarpyCore = initLarpyCore;
   initLarpyCore();
+
+  // Recreate the 3D scene when returning to the homepage after client-side navigation.
+  const retryCoreOnRouteChange = () => {
+    requestAnimationFrame(() => {
+      if (document.getElementById("larpy-core-stage")) initLarpyCore();
+      else if (activeController) {
+        activeController.destroy();
+        activeController = null;
+      }
+    });
+  };
+  window.addEventListener("hashchange", retryCoreOnRouteChange);
+  window.addEventListener("pageshow", retryCoreOnRouteChange);
 })();

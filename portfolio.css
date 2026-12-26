@@ -946,3 +946,179 @@ html.larp-mode .story-method{
     radial-gradient(ellipse at 12% 45%,rgba(168,85,247,.11),transparent 60%),
     linear-gradient(90deg,rgba(168,85,247,.025),transparent 72%)!important;
 }
+
+
+/* L.A.R.P.Y. purple polish — fix metadata text that was accidentally turned into solid bars. */
+html.larp-mode .focus-foot,
+html.larp-mode .work-count,
+html.larp-mode .project-card-meta,
+html.larp-mode .story-project-meta{
+  background:transparent!important;
+  background-color:transparent!important;
+  color:#d5b4f2!important;
+}
+html.larp-mode .focus-foot{
+  display:inline-block;width:max-content;max-width:100%;
+  margin-top:20px;padding:0;
+  color:#c8a4e8!important;
+  font-size:8px;line-height:1.55;letter-spacing:.11em;
+}
+html.larp-mode .project-card-meta span:first-child,
+html.larp-mode .story-project-meta span:first-child{color:#d8b4fe!important}
+html.larp-mode .project-card-meta span:last-child,
+html.larp-mode .story-project-meta span+span,
+html.larp-mode .work-count{color:#a98ac6!important}
+html.larp-mode .focus-kicker,
+html.larp-mode .about-story-label{color:#ae91cf!important}
+html.larp-mode .focus-no{color:#d8b4fe!important}
+html.larp-mode .hero-footnote i,
+html.larp-mode .signal{background:#c084fc!important}
+html.larp-mode .signal{box-shadow:0 0 15px rgba(192,132,252,.9)!important}
+
+/* Purple is the actual base atmosphere, including the edges and sticky header. */
+html.larp-mode body{
+  background:
+    radial-gradient(1100px 720px at 54% 5%,rgba(75,24,112,.25),transparent 67%),
+    radial-gradient(900px 720px at 88% 55%,rgba(90,35,135,.10),transparent 72%),
+    linear-gradient(155deg,#090410 0%,#080410 52%,#05020a 100%)!important;
+  background-color:#080410!important;
+}
+html.larp-mode .ambient{
+  background:
+    radial-gradient(58rem 38rem at 62% 16%,rgba(124,58,237,.12),transparent 72%),
+    radial-gradient(40rem 34rem at 12% 78%,rgba(168,85,247,.075),transparent 70%)!important;
+}
+html.larp-mode .pointer-light{
+  background:radial-gradient(440px circle at var(--px) var(--py),rgba(192,132,252,.075),transparent 72%)!important;
+}
+html.larp-mode .site-header,
+html.larp-mode .site-header nav.open{
+  background:rgba(8,4,16,.91)!important;
+  border-color:rgba(168,85,247,.18)!important;
+}
+html.larp-mode .site-footer{background:rgba(5,2,10,.64)!important}
+html.larp-mode .story-about,
+html.larp-mode .story-research{
+  background:
+    radial-gradient(ellipse at 74% 48%,rgba(124,58,237,.085),transparent 68%)!important;
+}
+html.larp-mode .featured-project,
+html.larp-mode .cv-story-card{
+  border-color:rgba(168,85,247,.23)!important;
+  background:
+    radial-gradient(ellipse at 20% 5%,rgba(124,58,237,.14),transparent 62%),
+    linear-gradient(120deg,rgba(23,9,37,.9),rgba(10,4,18,.82))!important;
+}
+html.larp-mode .about-block{
+  background:linear-gradient(145deg,rgba(27,10,42,.78),rgba(10,4,17,.76))!important;
+}
+html.larp-mode .about-story-rule{background:rgba(168,85,247,.22)!important}
+
+/* Focus areas become three individual, softly fading cards instead of one flat blue grid. */
+html.larp-mode .focus-grid{
+  gap:14px;border:0!important;background:transparent!important;
+}
+html.larp-mode .focus-item,
+html.larp-mode .focus-item+.focus-item{
+  min-width:0;padding:24px 23px 22px!important;
+  border:1px solid rgba(168,85,247,.18)!important;
+  border-radius:18px!important;
+  background:
+    radial-gradient(ellipse at 18% 0%,rgba(124,58,237,.12),transparent 65%),
+    linear-gradient(150deg,rgba(25,10,39,.63),rgba(9,4,16,.2))!important;
+  box-shadow:inset 0 1px 0 rgba(233,213,255,.025),0 16px 42px rgba(0,0,0,.10);
+}
+html.larp-mode .focus-item:hover{
+  border-color:rgba(192,132,252,.38)!important;
+  background:
+    radial-gradient(ellipse at 18% 0%,rgba(147,51,234,.17),transparent 65%),
+    linear-gradient(150deg,rgba(31,12,49,.78),rgba(10,4,18,.32))!important;
+  box-shadow:0 18px 48px rgba(0,0,0,.22),0 0 28px rgba(147,51,234,.08);
+}
+html.larp-mode .focus-item h3{color:#f5edff!important}
+html.larp-mode .focus-item p{color:#c8b7d9!important}
+html.larp-mode .focus-foot{border:0!important}
+
+/* Project rows become softly rounded surfaces which dissolve into the page background. */
+html.larp-mode .story-project-list{
+  display:grid;gap:11px;border:0!important;background:transparent!important;
+}
+html.larp-mode .story-project{
+  min-width:0;margin:0;padding:16px 17px!important;
+  border:1px solid rgba(168,85,247,.16)!important;
+  border-radius:17px!important;overflow:hidden;
+  background:
+    radial-gradient(ellipse at 13% 48%,rgba(124,58,237,.12),transparent 58%),
+    linear-gradient(110deg,rgba(24,9,38,.68),rgba(10,4,17,.28))!important;
+  box-shadow:inset 0 1px 0 rgba(233,213,255,.025),0 12px 32px rgba(0,0,0,.10);
+}
+html.larp-mode .story-project:hover{
+  padding-left:19px!important;padding-right:19px!important;
+  border-color:rgba(192,132,252,.4)!important;
+  background:
+    radial-gradient(ellipse at 13% 48%,rgba(147,51,234,.18),transparent 62%),
+    linear-gradient(110deg,rgba(34,12,52,.82),rgba(12,5,20,.42))!important;
+  box-shadow:0 20px 46px rgba(0,0,0,.2),0 0 26px rgba(147,51,234,.07);
+}
+html.larp-mode .story-project-no{color:#a98ac6!important}
+html.larp-mode .story-project-copy h3{color:#f4ecff!important}
+html.larp-mode .story-project-copy p{color:#c4b2d5!important}
+html.larp-mode .story-project-tags span{
+  color:#d5b8ee!important;border-color:rgba(192,132,252,.25)!important;
+  background:rgba(91,33,145,.08)!important;border-radius:6px!important;
+}
+html.larp-mode .project-card{
+  border-color:rgba(168,85,247,.2)!important;border-radius:18px!important;
+  background:
+    radial-gradient(ellipse at 8% 12%,rgba(124,58,237,.13),transparent 65%),
+    linear-gradient(145deg,rgba(23,9,37,.9),rgba(8,4,15,.9))!important;
+}
+html.larp-mode .project-card-title h3{color:#f6eeff!important}
+html.larp-mode .project-card-content>p{color:#c6b5d7!important}
+html.larp-mode .project-tags span{
+  color:#d6b9f1!important;border-color:rgba(192,132,252,.24)!important;
+  background:rgba(91,33,145,.08)!important;border-radius:6px!important;
+}
+
+/* The 3D model stays 3D: remove the vignette mask from the rendered canvas.
+   Its corners are naturally transparent; the stage contributes only an edge-fading glow. */
+.larpy-core-stage{
+  overflow:visible!important;border-radius:50%;
+  background:radial-gradient(ellipse at 50% 49%,rgba(124,58,237,.12) 0%,rgba(91,33,145,.055) 38%,transparent 72%)!important;
+}
+.larpy-core-stage:before{content:none!important}
+.larpy-core-stage:after{
+  inset:4%!important;border-radius:50%;
+  background:radial-gradient(ellipse at center,rgba(168,85,247,.09) 0%,rgba(124,58,237,.035) 44%,transparent 72%)!important;
+  filter:blur(26px);
+}
+.larpy-core-canvas{
+  -webkit-mask-image:none!important;mask-image:none!important;
+  filter:drop-shadow(0 12px 24px rgba(91,33,145,.12));
+}
+.larpy-core-fallback{display:none!important}
+.core-render-status{
+  position:absolute;inset:auto 10% 12%;z-index:5;
+  padding:10px 12px;border:1px solid rgba(192,132,252,.26);border-radius:9px;
+  color:#cdb4e7;background:rgba(13,5,22,.86);
+  font:8px/1.5 ui-monospace,monospace;letter-spacing:.08em;text-align:center;
+}
+#larpy-core-stage[data-state="loading"]:before{
+  content:"";position:absolute;left:calc(50% - 13px);top:calc(50% - 13px);
+  width:26px;height:26px;border:1px solid rgba(192,132,252,.16);
+  border-top-color:#c084fc;border-radius:50%;
+  animation:core-loading-spin .9s linear infinite;
+}
+@keyframes core-loading-spin{to{transform:rotate(360deg)}}
+@media(max-width:900px){
+  html.larp-mode .focus-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  html.larp-mode .story-project{grid-template-columns:24px clamp(96px,10.5vw,132px) minmax(0,1fr) 18px}
+}
+@media(max-width:760px){
+  html.larp-mode .focus-grid{grid-template-columns:1fr;gap:10px}
+  html.larp-mode .focus-item,html.larp-mode .focus-item+.focus-item{padding:21px!important}
+  html.larp-mode .story-project{grid-template-columns:20px 92px minmax(0,1fr) 16px}
+}
+@media(prefers-reduced-motion:reduce){
+  #larpy-core-stage[data-state="loading"]:before{animation:none}
+}
