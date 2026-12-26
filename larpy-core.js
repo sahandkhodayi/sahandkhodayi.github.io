@@ -37,6 +37,7 @@ async function loadThreeEngine() {
     };
     activeController = controller;
     stage.classList.remove("is-error");
+    stage.querySelector(".core-render-status")?.remove();
     stage.dataset.state = "loading";
 
     const canvas = document.createElement("canvas");
@@ -87,8 +88,7 @@ async function loadThreeEngine() {
     };
 
     try {
-      // The pinned Three.js import is isolated here. If the CDN or WebGL fails,
-      // the built-in SVG remains visible and the rest of the portfolio still works.
+      // Try multiple ESM sources. Never replace the interactive 3D model with a fake 2D rendering.
       const THREE = await loadThreeEngine();
       if (controller.destroyed || !stage.isConnected) {
         controller.destroy();
