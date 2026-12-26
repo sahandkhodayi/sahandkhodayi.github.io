@@ -323,3 +323,118 @@ body.larpy-mode .focus-item:hover{
   .glitch-overlay.is-active{animation-duration:.01ms}
   .glitch-overlay.is-active:before,.glitch-overlay.is-active:after{animation-duration:.01ms}
 }
+
+
+/* Header controls: independent, deliberate controls rather than browser-default buttons. */
+.header-inner{min-width:0}
+.header-tools{
+  display:flex!important;align-items:center;justify-content:flex-end;gap:7px;
+  flex:0 0 auto;margin-left:0;
+}
+.header-tools button.theme-toggle,
+.header-tools button.glitch-trigger{
+  appearance:none;-webkit-appearance:none;box-sizing:border-box;
+  display:inline-flex!important;align-items:center;justify-content:center;gap:8px;
+  min-width:0;min-height:34px;height:34px;padding:0 10px;
+  border:1px solid rgba(133,183,203,.24)!important;border-radius:7px!important;
+  background:linear-gradient(180deg,rgba(17,48,66,.94),rgba(7,27,42,.96))!important;
+  color:#a9c2ce!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.035),0 4px 14px rgba(0,0,0,.12)!important;
+  font:500 8px/1 ui-monospace,SFMono-Regular,Consolas,monospace!important;
+  letter-spacing:.12em!important;text-transform:uppercase;white-space:nowrap;
+  cursor:pointer;outline-offset:3px;
+  transition:background .22s ease,border-color .22s ease,color .22s ease,box-shadow .22s ease,transform .22s ease;
+}
+.header-tools button.theme-toggle:hover,
+.header-tools button.glitch-trigger:hover,
+.header-tools button.theme-toggle:focus-visible,
+.header-tools button.glitch-trigger:focus-visible{
+  border-color:rgba(104,217,243,.58)!important;color:#e5f8ff!important;
+  background:linear-gradient(180deg,rgba(17,68,88,.98),rgba(8,39,55,.98))!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 0 0 3px rgba(104,217,243,.06),0 7px 20px rgba(0,0,0,.2)!important;
+  transform:translateY(-1px);
+}
+.header-tools button kbd{
+  appearance:none;display:inline-grid!important;place-items:center;
+  min-width:17px;width:17px;height:18px;padding:0;margin:0;
+  border:1px solid rgba(104,217,243,.24)!important;border-radius:4px!important;
+  background:rgba(3,14,24,.82)!important;color:#83dff2!important;
+  font:8px/1 ui-monospace,SFMono-Regular,Consolas,monospace!important;
+  box-shadow:inset 0 -1px 0 rgba(0,0,0,.35);
+}
+.theme-toggle-glyph{
+  position:relative;display:block;width:12px;height:12px;flex:none;
+  border:1px solid #78d9ec;border-radius:50%;
+  background:linear-gradient(90deg,#78d9ec 0 50%,transparent 50% 100%);
+  box-shadow:0 0 10px rgba(104,217,243,.2);
+}
+.theme-toggle-glyph:after{
+  content:"";position:absolute;inset:2px;border:1px solid rgba(208,247,255,.42);border-radius:50%;
+}
+.glitch-trigger-glyph{
+  display:inline-block;flex:none;color:#80d9ea;
+  font:700 10px/1 ui-monospace,monospace;letter-spacing:-.16em;
+  text-shadow:2px 0 rgba(90,230,222,.45),-2px 0 rgba(95,150,255,.38);
+}
+.header-tools button.theme-toggle.is-active{
+  border-color:rgba(112,239,213,.55)!important;color:#b8ffed!important;
+  background:linear-gradient(180deg,rgba(8,75,68,.96),rgba(4,38,42,.98))!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 0 18px rgba(20,204,168,.09)!important;
+}
+.header-tools button.theme-toggle.is-active .theme-toggle-glyph{
+  border-color:#92ffe4;background:linear-gradient(90deg,#92ffe4 0 50%,transparent 50% 100%);
+  box-shadow:0 0 12px rgba(131,244,219,.52);
+}
+@media(max-width:1060px) and (min-width:761px){
+  .header-inner{gap:14px}
+  .site-header nav{gap:clamp(10px,1.35vw,16px)}
+  .header-tools{gap:5px}
+  .header-tools button.theme-toggle,.header-tools button.glitch-trigger{padding:0 8px;gap:6px}
+}
+@media(max-width:760px){
+  .header-inner{
+    display:flex;align-items:center;justify-content:space-between;
+    width:calc(100% - 30px);min-height:66px;gap:8px;
+  }
+  .wordmark{gap:7px;font-size:10px;letter-spacing:.09em;flex:0 1 auto}
+  .wordmark-icon{width:29px;height:29px;border-radius:8px;font-size:13px}
+  .header-tools{margin-left:auto;gap:5px;flex:0 0 auto}
+  .header-tools button.theme-toggle,.header-tools button.glitch-trigger{
+    width:35px;height:35px;min-height:35px;padding:0;gap:0;
+    display:grid!important;grid-template-columns:1fr 12px;grid-template-rows:1fr;
+    align-items:center;justify-items:center;border-radius:8px!important;
+  }
+  .header-tools .theme-toggle-label,.header-tools .glitch-trigger-label{
+    position:absolute!important;width:1px!important;height:1px!important;padding:0!important;
+    margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;
+    white-space:nowrap!important;border:0!important;
+  }
+  .header-tools button kbd{width:13px;min-width:13px;height:15px;font-size:7px!important}
+  .theme-toggle-glyph{width:11px;height:11px}
+  .glitch-trigger-glyph{font-size:9px}
+  .menu-button{
+    display:block;flex:0 0 35px;width:35px;height:35px;min-width:35px;
+    margin-left:2px;border-color:rgba(133,183,203,.24);
+    border-radius:8px;background:rgba(9,31,46,.86);
+  }
+  .menu-button span{width:13px}
+}
+@media(max-width:360px){
+  .header-inner{width:calc(100% - 24px);gap:6px}
+  .wordmark{gap:5px;font-size:9px;letter-spacing:.055em}
+  .wordmark-icon{width:27px;height:27px}
+  .header-tools{gap:4px}
+  .header-tools button.theme-toggle,.header-tools button.glitch-trigger{
+    width:31px;height:31px;min-height:31px;grid-template-columns:1fr 11px;
+  }
+  .header-tools button kbd{width:12px;min-width:12px;height:14px;font-size:6px!important}
+  .menu-button{flex-basis:31px;width:31px;height:31px;min-width:31px}
+}
+
+/* L.A.R.P.Y. mode also recolors the new compact controls. */
+body.larpy-mode .header-tools button.theme-toggle.is-active{
+  border-color:rgba(131,244,219,.64)!important;
+  color:#c7fff0!important;
+}
+@media(prefers-reduced-motion:reduce){
+  .header-tools button.theme-toggle,.header-tools button.glitch-trigger{transition:none}
+}
