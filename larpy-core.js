@@ -1,40 +1,78 @@
 (() => {
-  const stage = document.getElementById("larpy-core-stage");
-  if (!stage) return;
+  let activeController = null;
 
-  const resetButton = document.getElementById("larpy-core-reset");
-  const fallback = stage.querySelector(".larpy-core-fallback");
-  let renderer = null;
-  let animationId = 0;
-  let resizeObserver = null;
-  let isVisible = true;
-  let isDisposed = false;
+  async function initLarpyCore() {
+    const stage = document.getElementById("larpy-core-stage");
 
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const canvas = document.createElement("canvas");
-  canvas.className = "larpy-core-canvas";
-  canvas.setAttribute("aria-label", "Interactive 3D orbital mechanism. Drag to rotate; use arrow keys to inspect.");
-  canvas.tabIndex = 0;
-  stage.appendChild(canvas);
-
-  const showFallback = () => {
-    if (isDisposed) return;
-    if (renderer) {
-      renderer.dispose();
-      renderer = null;
+    if (!stage) {
+      if (activeController) activeController.destroy();
+      activeController = null;
+      return;
     }
-    cancelAnimationFrame(animationId);
-    canvas.remove();
-    stage.classList.remove("is-live");
-    stage.dataset.state = "fallback";
-  };
+    if (activeController && activeController.stage === stage && !activeController.destroyed) return;
+    if (activeController) activeController.destroy();
 
-  const start = async () => {
+    const controller = {
+      stage,
+      destroyed: false,
+      destroy() {}
+    };
+    activeController = controller;
+    stage.dataset.state = "loading";
+
+    const canvas = document.createElement("canvas");
+    canvas.className = "larpy-core-canvas";
+    canvas.setAttribute("aria-label", "Interactive 3D orbital mechanism. Drag to rotate; use arrow keys to inspect.");
+    canvas.tabIndex = 0;
+    stage.appendChild(canvas);
+
+    const resetButton = document.getElementById("larpy-core-reset");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let renderer = null;
+    let animationId = 0;
+    let resizeObserver = null;
+    let visibilityObserver = null;
+    let isVisible = true;
+    let animateFrame = null;
+
+    const stopAnimation = () => {
+      if (animationId) cancelAnimationFrame(animationId);
+      animationId = 0;
+    };
+    const startAnimation = () => {
+      if (!animationId && animateFrame && !controller.destroyed) {
+        animationId = requestAnimationFrame(animateFrame);
+      }
+    };
+    const visibilityHandler = () => {
+      if (document.hidden) stopAnimation();
+      else if (isVisible) startAnimation();
+    };
+
+    controller.destroy = () => {
+      if (controller.destroyed) return;
+      controller.destroyed = true;
+      stopAnimation();
+      resizeObserver?.disconnect();
+      visibilityObserver?.disconnect();
+      document.removeEventListener("visibilitychange", visibilityHandler);
+      if (renderer) {
+        renderer.dispose();
+        renderer = null;
+      }
+      canvas.remove();
+      stage.classList.remove("is-live");
+      if (stage.isConnected) stage.dataset.state = "fallback";
+    };
+
     try {
-      // Pinned, browser-native Three.js module. If the CDN or WebGL is unavailable,
-      // the SVG fallback remains visible and the rest of the portfolio is unaffected.
+      // The pinned Three.js import is isolated here. If the CDN or WebGL fails,
+      // the built-in SVG remains visible and the rest of the portfolio still works.
       const THREE = await import("https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js");
-      if (isDisposed || !stage.isConnected) return;
+      if (controller.destroyed || !stage.isConnected) {
+        controller.destroy();
+        return;
+      }
 
       renderer = new THREE.WebGLRenderer({
         canvas,
@@ -132,8 +170,7 @@
         group.rotation.set(tilt[0], tilt[1], tilt[2]);
         root.add(group);
 
-        const main = new THREE.Mesh(new THREE.TorusGeometry(radius, tube, 14, 180), titanium);
-        group.add(main);
+        group.add(new THREE.Mesh(new THREE.TorusGeometry(radius, tube, 14, 180), titanium));
         group.add(new THREE.Mesh(
           new THREE.TorusGeometry(radius - tube * 1.18, 0.018, 8, 160), brightMetal
         ));
@@ -142,10 +179,12 @@
         ));
 
         const tickCount = options.ticks || 72;
-        const ticks = new THREE.InstancedMesh(tickGeometry, brightMetal, tickCount);
-        const longTicks = new THREE.InstancedMesh(longTickGeometry, brightMetal, Math.ceil(tickCount / 6));
+        const majorCount = Math.ceil(tickCount / 6);
+        const ticks = new THREE.InstancedMesh(tickGeometry, brightMetal, tickCount - majorCount);
+        const longTicks = new THREE.InstancedMesh(longTickGeometry, brightMetal, majorCount);
         const dummy = new THREE.Object3D();
-        let longIndex = 0;
+        let minorIndex = 0;
+        let majorIndex = 0;
 
         for (let i = 0; i < tickCount; i++) {
           const angle = (i / tickCount) * Math.PI * 2;
@@ -153,11 +192,9 @@
           dummy.position.set(Math.cos(angle) * (radius + tube * 1.55), Math.sin(angle) * (radius + tube * 1.55), 0);
           dummy.rotation.set(0, 0, angle + Math.PI / 2);
           dummy.updateMatrix();
-          if (major) longTicks.setMatrixAt(longIndex++, dummy.matrix);
-          else ticks.setMatrixAt(i - Math.floor(i / 6) - 1, dummy.matrix);
+          if (major) longTicks.setMatrixAt(majorIndex++, dummy.matrix);
+          else ticks.setMatrixAt(minorIndex++, dummy.matrix);
         }
-        ticks.count = tickCount - Math.ceil(tickCount / 6);
-        longTicks.count = longIndex;
         group.add(ticks, longTicks);
 
         const boltCount = options.bolts || 12;
@@ -171,15 +208,14 @@
           );
         }
 
-        // Short internal trusses give the hoops a machined instrument-like structure.
         const struts = options.struts || 8;
         for (let i = 0; i < struts; i++) {
           const angle = (i / struts) * Math.PI * 2;
-          const inner = radius - tube * 1.0;
-          const outer = radius - tube * 0.28;
+          const innerRadius = radius - tube * 1.0;
+          const outerRadius = radius - tube * 0.28;
           addRod(group,
-            [Math.cos(angle) * inner, Math.sin(angle) * inner, 0.012],
-            [Math.cos(angle + 0.1) * outer, Math.sin(angle + 0.1) * outer, 0.012],
+            [Math.cos(angle) * innerRadius, Math.sin(angle) * innerRadius, 0.012],
+            [Math.cos(angle + 0.1) * outerRadius, Math.sin(angle + 0.1) * outerRadius, 0.012],
             0.012, i % 2 ? darkMetal : cyanMetal
           );
         }
@@ -190,7 +226,7 @@
       const middle = makeGimbal(1.84, 0.075, [1.02, 0.14, 0.5], { ticks: 72, bolts: 12, struts: 12 });
       const inner = makeGimbal(1.43, 0.065, [0.42, 0.93, -0.42], { ticks: 60, bolts: 10, struts: 10 });
 
-      // Outer hinge pods and precision fasteners.
+      // Hinge housings ride with the outer gimbal, not independently in world space.
       for (let i = 0; i < 4; i++) {
         const angle = Math.PI / 4 + i * Math.PI / 2;
         const pod = new THREE.Group();
@@ -207,10 +243,9 @@
         inset.rotation.x = Math.PI / 2;
         inset.position.z = 0.17;
         pod.add(inset);
-        root.add(pod);
+        outer.add(pod);
       }
 
-      // Radial suspension arms around the central crystal.
       const suspension = new THREE.Group();
       root.add(suspension);
       for (let i = 0; i < 8; i++) {
@@ -224,28 +259,19 @@
         suspension.add(joint);
       }
 
-      // Faceted smoked-glass polyhedron and its illuminated internal lattice.
       const core = new THREE.Group();
       root.add(core);
-      const crystalGeometry = new THREE.IcosahedronGeometry(0.72, 1);
-      const crystal = new THREE.Mesh(crystalGeometry, crystalMaterial);
+      const crystal = new THREE.Mesh(new THREE.IcosahedronGeometry(0.72, 1), crystalMaterial);
       core.add(crystal);
-
-      const crystalEdges = new THREE.LineSegments(
+      core.add(new THREE.LineSegments(
         new THREE.EdgesGeometry(new THREE.IcosahedronGeometry(0.735, 1)),
         new THREE.LineBasicMaterial({ color: 0x6ed9e9, transparent: true, opacity: 0.66 })
-      );
-      core.add(crystalEdges);
-
-      const wireGeometry = new THREE.IcosahedronGeometry(0.48, 1);
-      const wire = new THREE.LineSegments(
-        new THREE.EdgesGeometry(wireGeometry),
+      ));
+      core.add(new THREE.LineSegments(
+        new THREE.EdgesGeometry(new THREE.IcosahedronGeometry(0.48, 1)),
         new THREE.LineBasicMaterial({ color: 0x31bdd7, transparent: true, opacity: 0.9 })
-      );
-      core.add(wire);
-
-      const nucleus = new THREE.Mesh(new THREE.IcosahedronGeometry(0.27, 1), cyanGlow);
-      core.add(nucleus);
+      ));
+      core.add(new THREE.Mesh(new THREE.IcosahedronGeometry(0.27, 1), cyanGlow));
 
       const coreOrbitA = new THREE.Mesh(new THREE.TorusGeometry(0.53, 0.012, 8, 100), cyanMetal);
       coreOrbitA.rotation.set(0.62, 0.18, 0.35);
@@ -261,19 +287,20 @@
         core.add(bead);
       }
 
-      // Fine radial indicators on the inner hoop.
       const innerMarkers = new THREE.Group();
       inner.add(innerMarkers);
       for (let i = 0; i < 12; i++) {
         const angle = (i / 12) * Math.PI * 2;
-        const marker = new THREE.Mesh(new THREE.SphereGeometry(0.025, 10, 8), i % 3 === 0 ? cyanGlow : brightMetal);
+        const marker = new THREE.Mesh(
+          new THREE.SphereGeometry(0.025, 10, 8),
+          i % 3 === 0 ? cyanGlow : brightMetal
+        );
         marker.position.set(Math.cos(angle) * 1.43, Math.sin(angle) * 1.43, 0.075);
         innerMarkers.add(marker);
       }
 
       stage.classList.add("is-live");
       stage.dataset.state = "ready";
-      canvas.focus({ preventScroll: true });
 
       let yaw = -0.22;
       let pitch = 0.10;
@@ -292,7 +319,6 @@
         canvas.classList.add("is-dragging");
         canvas.setPointerCapture(event.pointerId);
       });
-
       canvas.addEventListener("pointermove", (event) => {
         if (!dragging) return;
         const dx = event.clientX - lastX;
@@ -304,7 +330,6 @@
         lastX = event.clientX;
         lastY = event.clientY;
       });
-
       const endDrag = () => {
         dragging = false;
         canvas.classList.remove("is-dragging");
@@ -342,21 +367,13 @@
       resizeObserver.observe(stage);
       resize();
 
-      const visibilityObserver = "IntersectionObserver" in window
-        ? new IntersectionObserver((entries) => {
-            isVisible = entries.some((entry) => entry.isIntersecting);
-          }, { threshold: 0.02 })
-        : null;
-      visibilityObserver?.observe(stage);
-
-      const animate = (now) => {
-        if (isDisposed) return;
-        animationId = requestAnimationFrame(animate);
+      animateFrame = (now) => {
+        if (controller.destroyed) return;
+        animationId = requestAnimationFrame(animateFrame);
         if (!isVisible || document.hidden) return;
 
         const delta = Math.min(0.04, Math.max(0.001, (now - lastTime) / 1000));
         lastTime = now;
-
         if (!dragging) {
           if (!reducedMotion.matches) yaw += delta * 0.075;
           yaw += velocityY;
@@ -364,7 +381,6 @@
           velocityX *= 0.91;
           velocityY *= 0.91;
         }
-
         root.rotation.set(pitch, yaw, Math.sin(now * 0.00018) * 0.025);
         if (!reducedMotion.matches) {
           outer.rotation.z += delta * 0.025;
@@ -375,20 +391,28 @@
         }
         renderer.render(scene, camera);
       };
-      animationId = requestAnimationFrame(animate);
+
+      if ("IntersectionObserver" in window) {
+        visibilityObserver = new IntersectionObserver((entries) => {
+          isVisible = entries.some((entry) => entry.isIntersecting);
+          if (isVisible) startAnimation();
+          else stopAnimation();
+        }, { threshold: 0.02 });
+        visibilityObserver.observe(stage);
+      }
+      document.addEventListener("visibilitychange", visibilityHandler);
+      startAnimation();
 
       canvas.addEventListener("webglcontextlost", (event) => {
         event.preventDefault();
-        showFallback();
+        controller.destroy();
       }, { once: true });
     } catch (error) {
       console.warn("L.A.R.P.Y. 3D core unavailable; showing static fallback.", error);
-      showFallback();
+      controller.destroy();
     }
-  };
+  }
 
-  document.addEventListener("visibilitychange", () => {
-    if (document.hidden) cancelAnimationFrame(animationId);
-  });
-  start();
+  window.initLarpyCore = initLarpyCore;
+  initLarpyCore();
 })();
