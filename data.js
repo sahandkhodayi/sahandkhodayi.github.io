@@ -1,7 +1,7 @@
 window.SITE = {
-  name: "sahand khodaie",
+  name: "Sahand Khodayi",
   handle: "sahand",
-  identity: "ai / ML / low level / systems / Computer Vision",
+  identity: "AI / ML / mathematics / computer vision / C / systems",
   motto: "build it. break it. understand it.",
   github: "https://github.com/sahandkhodayi",
 };
@@ -96,7 +96,7 @@ window.PROJECTS = [
     blurb: "A PyTorch network that learns mathematical functions using Fourier-feature inputs. Same architecture, wildly different behaviour on high-frequency targets.",
     tags: ["pytorch", "mlp", "fourier"],
     status: "built",
-    source: "github.com/sahandkhodayi/Math-function-approximation-with-NN",
+    source: "github.com/sahandkhodayi/Math-Network",
     spec: [
       ["framework", "PyTorch"],
       ["model", "MLP"],
@@ -111,5 +111,88 @@ window.PROJECTS = [
       "Why are high-frequency functions harder?",
       "What changes when the input representation changes?",
     ],
+  },,
+  {
+    id: "005",
+    slug: "black-hole-lab",
+    title: "Black Hole Lab",
+    question: "How closely can a learned model follow a numerical photon trajectory?",
+    tagline: "Simulate the orbit. Compare the models.",
+    blurb: "An interactive study of photon trajectories around a Schwarzschild black hole. Numerical solutions from SciPy's DOP853 solver provide the reference for comparing a supervised MLP with teacher-guided PPO.",
+    tags: ["physics", "numerical methods", "mlp", "ppo"],
+    status: "built",
+    source: "github.com/sahandkhodayi/Black-Hole",
+    demo: "https://larpsociety.ir/Black-Hole/",
+    spec: [
+      ["orbit equation", "u'' + u = (3/2)u²"],
+      ["reference solver", "SciPy solve_ivp · DOP853"],
+      ["models", "supervised MLP · teacher-guided PPO"],
+      ["evaluation", "autoregressive prediction on held-out photon trajectories"],
+      ["scope", "approximating numerical reference trajectories"]
+    ],
+    experiments: [
+      { title: "Photon orbit simulation", body: "Explore how the reference trajectory bends around the Schwarzschild black hole." },
+      { title: "Model comparison", body: "Inspect the held-out trajectory comparisons and error plots for MLP and PPO." }
+    ],
+    questions: [
+      "How accurately can a learned model approximate a numerical reference trajectory?",
+      "How does supervised next-state prediction compare with teacher-guided reinforcement learning?",
+      "What can a five-trajectory test set actually tell us?"
+    ]
   },
+  {
+    id: "006",
+    slug: "larpy",
+    title: "L.A.R.P.Y.",
+    question: "How should an AI study companion fit into the desktop without interrupting the work?",
+    tagline: "A native assistant for the workbench.",
+    blurb: "A native PySide6 desktop study companion with streaming AI chat, local conversation history, screenshot capture, and optional CPU-based OCR. The screenshot stays local; reviewed extracted text is what can be sent to the text API.",
+    tags: ["python", "pyside6", "desktop", "llm api", "ocr"],
+    status: "active",
+    source: "github.com/sahandkhodayi/L.A.R.P.Y",
+    spec: [
+      ["interface", "native PySide6 / Qt Widgets"],
+      ["assistant", "streaming chat through an OpenAI-compatible API"],
+      ["history", "local SQLite conversation persistence"],
+      ["snapshot", "screen capture and image import"],
+      ["ocr", "optional local Pix2Text CPU extraction"]
+    ],
+    experiments: [
+      { title: "Streaming desktop chat", body: "Keep the conversation responsive while model output arrives incrementally." },
+      { title: "Snapshot workflow", body: "Capture or import a study page, review extracted text, then ask about it." },
+      { title: "Local-first reading", body: "OCR runs locally; only the text you choose to send reaches the text API." }
+    ],
+    questions: [
+      "How can a desktop assistant stay out of the way until it is needed?",
+      "Which study workflows benefit from local capture and OCR?",
+      "How should streaming, cancellation, and history behave in a reliable assistant?"
+    ]
+  },
+  {
+    id: "007",
+    slug: "sys-journey",
+    title: "System Journey",
+    question: "What happens underneath the abstractions that application code relies on?",
+    tagline: "From C and memory to processes and the OS.",
+    blurb: "A growing, hands-on CS systems guide that connects CSAPP and OSTEP concepts with explanations, code experiments, exercises, and a generated book-like site.",
+    tags: ["C", "operating systems", "computer architecture", "Linux"],
+    status: "active",
+    source: "github.com/sahandkhodayi/sys-journey",
+    spec: [
+      ["foundations", "C · compilation · memory · pointers"],
+      ["systems", "processes · virtual memory · concurrency"],
+      ["approach", "explanations paired with runnable experiments"],
+      ["practice", "exercises · quizzes · chapter projects"],
+      ["format", "generated documentation site"]
+    ],
+    experiments: [
+      { title: "C and memory experiments", body: "Compile and inspect small programs to connect source code to machine behavior." },
+      { title: "OS concepts", body: "Work through processes, memory, and concurrency with runnable examples." }
+    ],
+    questions: [
+      "What does a compiler and linker actually produce?",
+      "How do virtual memory and processes shape program behavior?",
+      "How can low-level experiments make operating-system concepts easier to reason about?"
+    ]
+  }
 ];
