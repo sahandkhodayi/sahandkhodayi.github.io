@@ -1104,7 +1104,7 @@ html.larp-mode .project-tags span{
   font:8px/1.5 ui-monospace,monospace;letter-spacing:.08em;text-align:center;
 }
 #larpy-core-stage[data-state="loading"]:before{
-  content:"";position:absolute;left:calc(50% - 13px);top:calc(50% - 13px);
+  content:""!important;position:absolute;left:calc(50% - 13px);top:calc(50% - 13px);
   width:26px;height:26px;border:1px solid rgba(192,132,252,.16);
   border-top-color:#c084fc;border-radius:50%;
   animation:core-loading-spin .9s linear infinite;
