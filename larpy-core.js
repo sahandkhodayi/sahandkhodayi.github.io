@@ -110,7 +110,7 @@
       coreLight.position.set(0, 0, 0.3);
       scene.add(coreLight);
 
-      const paletteObserver = new MutationObserver(() => {
+      const applyCorePalette = () => {
         const purple = document.documentElement.classList.contains("larp-mode");
         const palette = purple ? {
           hemisphere: 0xe7d5ff, ground: 0x170b28, ambient: 0x9b70c4,
@@ -148,8 +148,10 @@
           }
         });
         renderer.render(scene, camera);
-      });
+      };
+      const paletteObserver = new MutationObserver(applyCorePalette);
       paletteObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+      applyCorePalette();
 
 
       const root = new THREE.Group();
