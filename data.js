@@ -37,7 +37,7 @@ window.PROJECTS = [
     id: "004", slug: "math-network", title: "Math Network",
     blurb: "A PyTorch network that learns mathematical functions using Fourier-feature inputs.",
     tags: ["pytorch", "mlp", "fourier"], status: "built", media: "media/math-network/",
-    spec: [["framework", "PyTorch"], ["model", "MLP"], ["encoding", "Fourier features"], ["activation", "Tanh"], ["source", "github.com/sahandkhodayi/Math-function-approximation-with-NN"]],
+    spec: [["framework", "PyTorch"], ["model", "MLP"], ["encoding", "Fourier features"], ["activation", "Tanh"], ["source", "github.com/sahandkhodayi/Math-Network"]],
     pipeline: [["function", "define f(x)"], ["sample", "generate data"], ["encode", "Fourier features"], ["train", "MLP"], ["inspect", "compare curves"]],
     questions: ["Why are high-frequency functions harder?", "What changes when the input representation changes?"], related: ["002", "004"]
   },
