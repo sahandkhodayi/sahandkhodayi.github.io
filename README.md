@@ -20,9 +20,9 @@ The old interactive Lab route, navigation, and unused demo scripts have been rem
 
 ## Media
 
-- Each project has its own local SVG cover in media/project-art/. Covers are loaded with ordinary image elements rather than CSS atlas cropping, so each asset can be checked and replaced independently.
+- Project cards use original screenshots, app artwork, and scientific figures copied from the respective project repositories under media/project-assets/. Math Network uses its existing experiment screenshot. System Journey has a repository-tree terminal card because its repository contains no screenshot assets.
 - The /cv route is an updated, printable English summary of the Persian CV. Use the Print / Save as PDF control to export a copy.
-- media/ also contains real project screenshots, the Math Network recording, and local Black Hole Lab research figures. The paper-style research page is available at #/research; its source summary is stored in research/black-hole-lab/.
+- media/ also contains real project screenshots, the Math Network recording, and original Black Hole Lab research figures copied from its source repository. The paper-style research page is available at #/research; its source summary is stored in research/black-hole-lab/.
 
 ## Structure
 
