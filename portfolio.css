@@ -892,3 +892,57 @@ html.larp-mode .larpy-core-fallback{
   #theme-transition .tt-sweep:before,#theme-transition .tt-sweep:after{animation:none!important}
   #theme-transition .tt-sweep-band{animation:none!important}
 }
+
+
+/* Seamless orbital core: no circular frame or visible crosshair behind the mechanism. */
+.larpy-core-stage{
+  border-radius:50%;
+  background:
+    radial-gradient(ellipse at 50% 49%,rgba(139,92,246,.13) 0%,rgba(139,92,246,.075) 27%,rgba(139,92,246,.025) 49%,transparent 72%)!important;
+}
+.larpy-core-stage:before{content:none!important}
+.larpy-core-stage:after{
+  inset:0!important;
+  border-radius:50%;
+  background:radial-gradient(ellipse at center,rgba(168,85,247,.075) 0%,rgba(168,85,247,.025) 38%,transparent 68%)!important;
+  filter:blur(22px);
+}
+.core-stage-reticle{display:none!important}
+.larpy-core-canvas{
+  /* Keep the 3D render intact; fade only the transparent canvas perimeter into the page. */
+  -webkit-mask-image:radial-gradient(ellipse 49% 49% at 50% 50%,#000 73%,rgba(0,0,0,.92) 84%,transparent 100%);
+  mask-image:radial-gradient(ellipse 49% 49% at 50% 50%,#000 73%,rgba(0,0,0,.92) 84%,transparent 100%);
+}
+.larpy-core-fallback{
+  -webkit-mask-image:radial-gradient(ellipse 49% 49% at 50% 50%,#000 75%,rgba(0,0,0,.9) 86%,transparent 100%);
+  mask-image:radial-gradient(ellipse 49% 49% at 50% 50%,#000 75%,rgba(0,0,0,.9) 86%,transparent 100%);
+}
+html.larp-mode .larpy-core-stage{
+  background:
+    radial-gradient(ellipse at 50% 49%,rgba(168,85,247,.19) 0%,rgba(124,58,237,.09) 28%,rgba(76,29,149,.035) 49%,transparent 73%)!important;
+}
+html.larp-mode .larpy-core-stage:after{
+  background:radial-gradient(ellipse at center,rgba(192,132,252,.11) 0%,rgba(168,85,247,.035) 42%,transparent 70%)!important;
+}
+
+/* The method section should read as part of the page, not as a blue rectangular panel. */
+.story-method{
+  background:
+    radial-gradient(ellipse at 12% 45%,rgba(168,85,247,.075),transparent 58%),
+    linear-gradient(90deg,rgba(168,85,247,.018),transparent 72%)!important;
+}
+.method-line:before{
+  background:linear-gradient(90deg,rgba(168,85,247,.72),rgba(168,85,247,.22),transparent)!important;
+}
+.method-step>span{
+  border-color:rgba(168,85,247,.58)!important;
+  color:#b779ed!important;
+  box-shadow:0 0 18px rgba(168,85,247,.09);
+}
+.method-step h3{color:var(--text)}
+.method-step p{color:var(--muted)}
+html.larp-mode .story-method{
+  background:
+    radial-gradient(ellipse at 12% 45%,rgba(168,85,247,.11),transparent 60%),
+    linear-gradient(90deg,rgba(168,85,247,.025),transparent 72%)!important;
+}
