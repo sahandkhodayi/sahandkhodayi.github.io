@@ -167,3 +167,159 @@ body{padding-left:var(--rail)}
 @media(max-width:900px){.story-hero-visual.story-hero-core{width:min(100%,560px);margin:2px auto 0}.larpy-core-stage{max-height:540px}}
 @media(max-width:600px){.story-hero-visual.story-hero-core{width:100%}.larpy-core-stage{min-height:260px;max-height:none}.core-stage-footer{gap:7px;letter-spacing:.08em}.core-stage-hint{font-size:7px}.core-reset{font-size:7px;padding:5px}}
 @media(prefers-reduced-motion:reduce){.larpy-core-fallback{transition:none}.core-reset{transition:none}}
+
+
+/* Consistent project imagery: every project thumb uses the same square frame. */
+.project-card{grid-template-columns:clamp(168px,19vw,220px) minmax(0,1fr)}
+.project-card.featured{grid-template-columns:240px minmax(0,1fr)}
+.project-card>.project-art,.project-card.featured>.project-art{
+  width:100%;height:auto;min-height:0;aspect-ratio:1/1;align-self:start;
+  border-right:1px solid var(--line);border-radius:0;overflow:hidden;
+}
+.project-card>.project-art>img,.story-project>.project-art>img,.featured-project-art .project-art>img{
+  width:100%;height:100%;object-fit:cover!important;object-position:center;
+}
+.story-project{grid-template-columns:24px clamp(96px,10.5vw,132px) minmax(0,1fr) 18px}
+.story-project>.project-art{
+  width:100%;height:auto;min-height:0;aspect-ratio:1/1;align-self:start;
+  border:1px solid var(--line);border-radius:8px;
+}
+.featured-project-art{display:grid;place-items:center;min-width:0;padding:20px}
+.featured-project-art .project-art{
+  width:min(100%,280px);height:auto;min-height:0;aspect-ratio:1/1;
+  border:1px solid var(--line2);border-radius:12px;
+}
+.detail-hero>.project-art{aspect-ratio:1/1;height:auto;max-width:360px;justify-self:end}
+.project-art-terminal{aspect-ratio:1/1}
+
+/* Smooth route changes, section reveals, and theme transitions. */
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body,.site-header,.site-footer,.wordmark,.wordmark-icon,.site-header nav a,
+.project-card,.focus-item,.cv-story-card,.paper-sheet,.button{
+  transition:background-color .42s ease,border-color .42s ease,color .35s ease,box-shadow .42s ease;
+}
+.page{animation:portfolio-arrive .62s cubic-bezier(.2,.7,.2,1) both}
+@keyframes portfolio-arrive{
+  from{opacity:0;transform:translateY(14px);filter:blur(2px)}
+  to{opacity:1;transform:translateY(0);filter:blur(0)}
+}
+
+/* L.A.R.P.Y. mode: a second, more electric system palette. */
+body.larpy-mode{
+  --bg:#030910;--surface:#081c28;--line:rgba(117,239,235,.17);
+  --line2:rgba(117,239,235,.3);--text:#effffc;--soft:#c5e9e7;
+  --muted:#83aaa9;--dim:#527b7e;--cyan:#83f4db;
+  background:
+    radial-gradient(800px 620px at 78% 12%,rgba(0,211,183,.19),transparent 66%),
+    radial-gradient(760px 620px at 12% 58%,rgba(27,104,161,.21),transparent 68%),
+    linear-gradient(150deg,#030d15,#030910 50%,#02070d);
+}
+body.larpy-mode .ambient{
+  background:radial-gradient(48rem 32rem at 76% 18%,rgba(0,230,196,.13),transparent 72%);
+}
+body.larpy-mode .pointer-light{
+  background:radial-gradient(420px circle at var(--px) var(--py),rgba(83,255,225,.09),transparent 72%);
+}
+body.larpy-mode .wordmark-icon{
+  border-color:rgba(131,244,219,.58);
+  color:#9cffe9;
+  background:linear-gradient(145deg,rgba(131,244,219,.2),rgba(131,244,219,.04));
+}
+body.larpy-mode .button.primary{
+  border-color:rgba(131,244,219,.48);
+  color:#e4fff8;
+  background:linear-gradient(110deg,rgba(5,130,116,.58),rgba(0,190,167,.18));
+}
+body.larpy-mode .project-card:hover,
+body.larpy-mode .focus-item:hover{
+  border-color:rgba(131,244,219,.42);
+  box-shadow:0 24px 60px rgba(0,0,0,.32),0 0 28px rgba(0,211,183,.07);
+}
+
+/* Visible keyboard affordances for K (theme) and G (glitch). */
+.header-tools{display:flex;align-items:center;gap:8px;flex:none}
+.theme-toggle,.glitch-trigger{
+  display:inline-flex;align-items:center;gap:8px;min-height:34px;padding:0 10px;
+  border:1px solid var(--line2);border-radius:6px;background:rgba(255,255,255,.025);
+  color:var(--muted);font:8px/1 ui-monospace,monospace;letter-spacing:.1em;
+  cursor:pointer;white-space:nowrap;transition:background .25s,border-color .25s,color .25s,transform .25s;
+}
+.theme-toggle:hover,.glitch-trigger:hover,.theme-toggle:focus-visible,.glitch-trigger:focus-visible{
+  color:var(--text);border-color:var(--cyan);background:rgba(104,217,243,.07);transform:translateY(-1px);
+}
+.theme-toggle kbd,.glitch-trigger kbd{
+  display:grid;place-items:center;min-width:17px;height:17px;padding:0 4px;
+  border:1px solid var(--line2);border-radius:3px;color:var(--cyan);
+  background:rgba(3,14,24,.55);font:8px/1 ui-monospace,monospace;
+}
+.theme-toggle-dot{width:6px;height:6px;border-radius:50%;background:var(--dim);box-shadow:0 0 0 3px rgba(104,217,243,.07)}
+.theme-toggle.is-active{border-color:rgba(131,244,219,.48);color:var(--cyan);background:rgba(0,190,167,.08)}
+.theme-toggle.is-active .theme-toggle-dot{background:#83f4db;box-shadow:0 0 11px rgba(131,244,219,.8)}
+.glitch-trigger{color:#8ba3b1}
+.glitch-trigger:hover{border-color:rgba(129,207,231,.5)}
+@media(max-width:1060px){.site-header nav{gap:clamp(12px,1.8vw,20px)}.header-tools{gap:6px}.theme-toggle,.glitch-trigger{padding:0 8px;gap:6px}}
+@media(max-width:760px){
+  .header-tools{margin-left:auto}
+  .theme-toggle,.glitch-trigger{min-height:32px;font-size:7px;padding:0 7px}
+  .header-inner{gap:10px}
+  .story-project{grid-template-columns:20px 92px minmax(0,1fr) 16px}
+  .story-project>.project-art{width:100%;height:auto;aspect-ratio:1/1}
+  .project-card,.project-card.featured{grid-template-columns:118px minmax(0,1fr)}
+  .project-card>.project-art,.project-card.featured>.project-art{width:118px;height:118px;min-height:0}
+}
+@media(max-width:430px){
+  .theme-toggle .theme-toggle-label{font-size:0}
+  .theme-toggle .theme-toggle-label:after{content:"L";font-size:8px}
+  .header-tools{gap:5px}
+  .story-project{grid-template-columns:18px 78px minmax(0,1fr) 14px;gap:9px}
+  .story-project>.project-art{width:78px;height:78px}
+  .project-card,.project-card.featured{grid-template-columns:94px minmax(0,1fr)}
+  .project-card>.project-art,.project-card.featured>.project-art{width:94px;height:94px}
+  .project-card-content,.project-card.featured .project-card-content{padding:12px}
+}
+
+/* Brief, non-blocking scanline/signal tear. G triggers it; it also runs once per minute. */
+.glitch-overlay{
+  position:fixed;inset:0;z-index:9999;pointer-events:none;opacity:0;
+  overflow:hidden;mix-blend-mode:screen;
+  background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(112,235,255,.045) 4px,transparent 5px);
+}
+.glitch-overlay:before,.glitch-overlay:after{
+  content:"";position:absolute;inset:0;opacity:0;pointer-events:none;
+}
+.glitch-overlay:before{
+  background:linear-gradient(90deg,transparent 0 12%,rgba(73,239,229,.13) 12.2% 12.6%,transparent 12.8% 68%,rgba(113,169,255,.1) 68.2% 68.6%,transparent 69%);
+}
+.glitch-overlay:after{
+  background:repeating-linear-gradient(0deg,transparent 0 13px,rgba(150,241,255,.09) 14px,transparent 15px);
+}
+.glitch-overlay.is-active{animation:signal-tear .38s steps(1,end) both}
+.glitch-overlay.is-active:before{animation:signal-slice .38s steps(1,end) both}
+.glitch-overlay.is-active:after{animation:signal-scan .38s steps(1,end) both}
+.glitch-overlay.is-active.is-manual,.glitch-overlay.is-active.is-manual:before,.glitch-overlay.is-active.is-manual:after{animation-duration:.58s}
+@keyframes signal-tear{
+  0%,100%{opacity:0;clip-path:inset(0 0 100% 0);transform:translateX(0)}
+  12%{opacity:.28;clip-path:inset(17% 0 78% 0);transform:translateX(-5px)}
+  28%{opacity:.2;clip-path:inset(48% 0 45% 0);transform:translateX(4px)}
+  47%{opacity:.24;clip-path:inset(73% 0 20% 0);transform:translateX(-2px)}
+  64%{opacity:.12;clip-path:inset(32% 0 60% 0);transform:translateX(3px)}
+  82%{opacity:.08;clip-path:inset(0 0 0 0);transform:translateX(0)}
+}
+@keyframes signal-slice{
+  0%,100%{opacity:0;transform:translateX(0)}
+  15%{opacity:.75;transform:translateX(9px)}
+  33%{opacity:.42;transform:translateX(-8px)}
+  59%{opacity:.3;transform:translateX(4px)}
+}
+@keyframes signal-scan{
+  0%,100%{opacity:0;transform:translateY(0)}
+  20%{opacity:.42;transform:translateY(-4px)}
+  46%{opacity:.25;transform:translateY(5px)}
+  72%{opacity:.18;transform:translateY(-2px)}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .page{animation:none}
+  .glitch-overlay.is-active{animation-duration:.01ms}
+  .glitch-overlay.is-active:before,.glitch-overlay.is-active:after{animation-duration:.01ms}
+}
