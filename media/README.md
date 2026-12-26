@@ -1,19 +1,4 @@
-# LARPSOCIETY project media
+# Portfolio media
 
-Put project screenshots, demos, recordings, and thumbnails inside the matching project folder.
-
-```text
-media/
-├── number-guesser/
-├── nn-from-scratch/
-├── ml-models-from-scratch/
-└── math-network/
-```
-
-Suggested files:
-- `hero.webp` — project card image
-- `demo.mp4` — short demo
-- `screen-01.webp`, `screen-02.webp` — screenshots
-- `diagram.svg` — architecture / diagram
-
-Keep large videos short and compressed for GitHub Pages.
+- project-cover-atlas.webp contains eight generated panels for the homepage workstation and seven project covers.
+- Original project screenshots and the Math Network recording remain in their corresponding project folders. Generated concept art is kept separate from evidence captured from the actual projects.

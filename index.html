@@ -1,282 +1,31 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#070809">
-  <meta name="color-scheme" content="dark">
-  <title>LARPSOCIETY — Build. Measure. Understand.</title>
-  <meta name="description" content="LARPSOCIETY is a public technical field log exploring AI, mathematics, software, and the systems underneath them.">
-  <link rel="canonical" href="https://larpsociety.ir/">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="LARPSOCIETY — Build. Measure. Understand.">
-  <meta property="og:description" content="A public technical field log exploring AI, mathematics, software, and systems.">
-  <meta property="og:url" content="https://larpsociety.ir/">
-  <meta name="twitter:card" content="summary">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23070809'/%3E%3Cpath d='M7 16h18M16 7v18' stroke='%23c98b4b' stroke-width='2'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="./styles.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#061522"><meta name="color-scheme" content="dark">
+<title>LARPSOCIETY — Sahand Khodayi</title>
+<meta name="description" content="AI, machine learning, mathematics, computer vision, and systems projects by Sahand Khodayi.">
+<meta property="og:type" content="website"><meta property="og:title" content="LARPSOCIETY — Sahand Khodayi">
+<meta property="og:description" content="Building intelligence. Understanding the machine.">
+<meta property="og:image" content="https://larpsociety.ir/media/project-cover-atlas.webp">
+<link rel="canonical" href="https://larpsociety.ir/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23061522'/%3E%3Cpath d='M15 44V20h6v19h12v5zm20-24h14v5h-4v19h-6V25h-4z' fill='%2368d9f3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="portfolio.css">
 </head>
 <body>
-  <a class="skip-link" href="#app">Skip to content</a>
-  <canvas id="ambient" aria-hidden="true"></canvas>
-
-  <div class="system-strip">
-    <span>LARPSOCIETY // PUBLIC FIELD LOG</span>
-    <span>NODE: 001 · STATUS: ONLINE · REV: 1.0</span>
-  </div>
-
-  <header class="topbar">
-    <div class="container topbar-in">
-      <a class="brand brand--flicker" href="#/" aria-label="LARPSOCIETY home"><b>larp://</b> society</a>
-      <nav class="nav" aria-label="Main navigation">
-        <a href="#/">hub</a>
-        <a href="#/news">dispatches</a>
-        <a href="#/resources">resources</a>
-        <a href="#/projects">builds</a>
-        <a href="#/lab">lab</a>
-        <a href="#/operator">operator</a>
-      </nav>
-      <div class="top-actions">
-        <button id="ambient-toggle" class="icon-btn" type="button" aria-label="Pause background animation" aria-pressed="true" title="Toggle ambient motion">◉</button>
-        <button id="terminal-open" class="icon-btn" type="button" aria-label="Open terminal" title="Open terminal">&gt;_</button>
-      </div>
-    </div>
-  </header>
-
-  <main id="app" tabindex="-1">
-    <noscript>
-      <section class="container sec">
-        <h1>LARPSOCIETY</h1>
-        <p>This site needs JavaScript to render its project, lab, and reference pages. The source is available on <a href="https://github.com/sahandkhodayi/sahandkhodayi.github.io">GitHub</a>.</p>
-      </section>
-    </noscript>
-  </main>
-
-  <footer>
-    <div class="container foot-in">
-      <span>LARPSOCIETY · PUBLIC TECHNICAL FIELD LOG</span>
-      <span>BUILD. MEASURE. UNDERSTAND.</span>
-      <span class="sp">
-        <a href="https://github.com/sahandkhodayi" target="_blank" rel="noopener noreferrer">github ↗</a>
-        · <a href="https://github.com/sahandkhodayi/sahandkhodayi.github.io" target="_blank" rel="noopener noreferrer">source ↗</a>
-        · <button class="terminal-trigger" id="terminal-footer" type="button">terminal</button>
-      </span>
-    </div>
-  </footer>
-
-  <div class="terminal" id="terminal" aria-hidden="true">
-    <section class="terminal-window" role="dialog" aria-modal="true" aria-labelledby="terminal-title">
-      <div class="terminal-head">
-        <span><i></i><i></i><i></i></span>
-        <span id="terminal-title">LARPSOCIETY / shell</span>
-        <button id="terminal-close" type="button" aria-label="Close terminal">×</button>
-      </div>
-      <div class="terminal-body" id="terminal-output" aria-live="polite">
-        <div>larp://society terminal v1.0</div>
-        <div class="muted">type <b>help</b> for commands · <b>esc</b> to close</div>
-        <br>
-        <div><span class="prompt">sahand@larp:~$</span> status</div>
-        <div>node: online · field log: public · projects: loading</div>
-      </div>
-      <form class="terminal-form" id="terminal-form">
-        <label class="prompt" for="terminal-input">sahand@larp:~$</label>
-        <input id="terminal-input" autocomplete="off" spellcheck="false" aria-label="Terminal command">
-      </form>
-    </section>
-  </div>
-
-  <script src="./data.js" defer></script>
-  <script src="./app.js" defer></script>
-  <script>
-    (() => {
-      const overlay = document.getElementById('terminal');
-      const input = document.getElementById('terminal-input');
-      const output = document.getElementById('terminal-output');
-      const openButton = document.getElementById('terminal-open');
-      const footerButton = document.getElementById('terminal-footer');
-      const closeButton = document.getElementById('terminal-close');
-      const form = document.getElementById('terminal-form');
-      let lastFocus = null;
-
-      const commands = {
-        help: 'commands: help · hub · dispatches · resources · builds · lab · operator · whoami · status · date · source · contact · clear · exit',
-        hub: 'returning to the hub...',
-        dispatches: 'opening dispatches...',
-        news: 'opening dispatches...',
-        resources: 'opening the reference library...',
-        knowledge: 'opening the reference library...',
-        builds: 'opening projects...',
-        projects: 'opening projects...',
-        lab: 'opening the lab log...',
-        operator: 'opening the operator file...',
-        whoami: 'one operator. public work. no invented roster.',
-        status: 'node: online · site: static · content: local and public',
-        date: new Date().toISOString(),
-        source: 'github.com/sahandkhodayi/sahandkhodayi.github.io',
-        contact: 'public contact: github.com/sahandkhodayi',
-        clear: '__CLEAR__',
-        exit: '__EXIT__'
-      };
-
-      const routes = {
-        hub: '#/',
-        news: '#/news',
-        dispatches: '#/news',
-        resources: '#/resources',
-        knowledge: '#/resources',
-        builds: '#/projects',
-        projects: '#/projects',
-        lab: '#/lab',
-        operator: '#/operator'
-      };
-
-      function printLine(text) {
-        const line = document.createElement('div');
-        line.textContent = text;
-        output.appendChild(line);
-        output.scrollTop = output.scrollHeight;
-      }
-
-      function showTerminal() {
-        lastFocus = document.activeElement;
-        overlay.classList.add('open');
-        overlay.setAttribute('aria-hidden', 'false');
-        openButton.setAttribute('aria-pressed', 'true');
-        window.setTimeout(() => input.focus(), 30);
-      }
-
-      function hideTerminal() {
-        overlay.classList.remove('open');
-        overlay.setAttribute('aria-hidden', 'true');
-        openButton.setAttribute('aria-pressed', 'false');
-        if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
-        else openButton.focus();
-      }
-
-      openButton.addEventListener('click', showTerminal);
-      footerButton.addEventListener('click', showTerminal);
-      closeButton.addEventListener('click', hideTerminal);
-      overlay.addEventListener('click', event => {
-        if (event.target === overlay) hideTerminal();
-      });
-
-      document.addEventListener('keydown', event => {
-        if (event.key === 'Escape' && overlay.classList.contains('open')) {
-          hideTerminal();
-          return;
-        }
-        if (event.key === String.fromCharCode(96) && !event.ctrlKey && !event.metaKey &&
-            !['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) {
-          event.preventDefault();
-          if (overlay.classList.contains('open')) hideTerminal();
-          else showTerminal();
-        }
-      });
-
-      form.addEventListener('submit', event => {
-        event.preventDefault();
-        const command = input.value.trim().toLowerCase();
-        if (!command) return;
-        printLine('sahand@larp:~$ ' + command);
-        input.value = '';
-
-        const result = commands[command];
-        if (result === '__CLEAR__') {
-          output.replaceChildren();
-          return;
-        }
-        if (result === '__EXIT__') {
-          hideTerminal();
-          return;
-        }
-        if (!result) {
-          printLine('command not found: ' + command);
-          return;
-        }
-        printLine(result);
-        if (routes[command]) {
-          window.setTimeout(() => {
-            window.location.hash = routes[command];
-            hideTerminal();
-          }, 160);
-        }
-      });
-
-      const canvas = document.getElementById('ambient');
-      const context = canvas && canvas.getContext ? canvas.getContext('2d') : null;
-      const toggle = document.getElementById('ambient-toggle');
-      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      let particles = [];
-      let animationFrame = null;
-      let running = !reducedMotion;
-
-      function resizeCanvas() {
-        if (!canvas || !context) return;
-        const ratio = Math.min(window.devicePixelRatio || 1, 2);
-        canvas.width = Math.floor(window.innerWidth * ratio);
-        canvas.height = Math.floor(window.innerHeight * ratio);
-        canvas.style.width = window.innerWidth + 'px';
-        canvas.style.height = window.innerHeight + 'px';
-        context.setTransform(ratio, 0, 0, ratio, 0, 0);
-        const count = Math.min(64, Math.max(20, Math.floor(window.innerWidth / 22)));
-        particles = Array.from({ length: count }, () => ({
-          x: Math.random() * window.innerWidth,
-          y: Math.random() * window.innerHeight,
-          vx: (Math.random() - 0.5) * 0.14,
-          vy: (Math.random() - 0.5) * 0.14,
-          radius: Math.random() * 1.1 + 0.25
-        }));
-      }
-
-      function drawFrame() {
-        if (!running || !context) {
-          animationFrame = null;
-          return;
-        }
-        context.clearRect(0, 0, window.innerWidth, window.innerHeight);
-        for (const particle of particles) {
-          particle.x += particle.vx;
-          particle.y += particle.vy;
-          if (particle.x < 0) particle.x = window.innerWidth;
-          if (particle.x > window.innerWidth) particle.x = 0;
-          if (particle.y < 0) particle.y = window.innerHeight;
-          if (particle.y > window.innerHeight) particle.y = 0;
-          context.fillStyle = 'rgba(201,139,75,.28)';
-          context.fillRect(particle.x, particle.y, particle.radius, particle.radius);
-        }
-        animationFrame = window.requestAnimationFrame(drawFrame);
-      }
-
-      function startAnimation() {
-        if (reducedMotion || running || !context) return;
-        running = true;
-        animationFrame = window.requestAnimationFrame(drawFrame);
-      }
-
-      function stopAnimation() {
-        running = false;
-        if (animationFrame !== null) window.cancelAnimationFrame(animationFrame);
-        animationFrame = null;
-      }
-
-      resizeCanvas();
-      if (running && context) animationFrame = window.requestAnimationFrame(drawFrame);
-      window.addEventListener('resize', resizeCanvas);
-      toggle.setAttribute('aria-pressed', String(running));
-      if (reducedMotion) {
-        toggle.disabled = true;
-        toggle.title = 'Background motion is disabled by your system preference';
-        toggle.setAttribute('aria-label', 'Background motion disabled by reduced-motion preference');
-      } else {
-        toggle.addEventListener('click', () => {
-          if (running) stopAnimation();
-          else startAnimation();
-          toggle.classList.toggle('off', !running);
-          toggle.setAttribute('aria-pressed', String(running));
-          toggle.setAttribute('aria-label', running ? 'Pause background animation' : 'Resume background animation');
-        });
-      }
-    })();
-  </script>
-</body>
-</html>
+<div class="ambient" aria-hidden="true"></div><div class="pointer-light" aria-hidden="true"></div>
+<header class="site-header"><div class="header-inner">
+<a class="wordmark" href="#/" aria-label="LARPSOCIETY home"><span class="wordmark-icon">L</span><span>LARP<span class="wordmark-light">SOCIETY</span></span></a>
+<nav id="nav" aria-label="Primary navigation">
+<a href="#/projects" data-route="projects">Work</a><a href="#/about" data-route="about">About</a><a class="nav-cv" href="#/cv" data-route="cv">CV ↗</a><a href="https://github.com/sahandkhodayi" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+</nav>
+<button id="menu" class="menu-button" type="button" aria-label="Toggle navigation" aria-expanded="false"><span></span><span></span></button>
+</div></header>
+<main id="app" tabindex="-1"><noscript><div class="wrap"><h1>LARPSOCIETY</h1><p>Enable JavaScript to explore selected projects.</p></div></noscript></main>
+<footer class="site-footer"><div class="footer-inner">
+<a class="wordmark footer-mark" href="#/"><span class="wordmark-icon">L</span><span>LARP<span class="wordmark-light">SOCIETY</span></span></a>
+<span>Built to understand. Shared to connect.</span>
+<div><a href="https://github.com/sahandkhodayi" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://linkedin.com/in/sahandkhodayi" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="#/cv">CV ↗</a></div>
+</div></footer>
+<script src="portfolio.js"></script>
+</body></html>
