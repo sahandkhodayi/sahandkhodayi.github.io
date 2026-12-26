@@ -104,71 +104,366 @@ var menu=document.getElementById("menu"),nav=document.getElementById("nav");if(m
 document.addEventListener("pointermove",function(e){if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;document.documentElement.style.setProperty("--px",e.clientX+"px");document.documentElement.style.setProperty("--py",e.clientY+"px");},{passive:true});
 
 function initExperienceControls(){
+  const root=document.documentElement;
+  const body=document.body;
   const themeButton=document.getElementById("theme-toggle");
   const glitchButton=document.getElementById("glitch-trigger");
   const reducedMotion=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)");
-  const overlay=document.createElement("div");
-  overlay.className="glitch-overlay";
-  overlay.setAttribute("aria-hidden","true");
-  document.body.appendChild(overlay);
+  const SCRAMBLE="!<>-_\\/[]{}—=+*^?#@$%&0123456789ABCDEF";
+  const phrases=["// SIGNAL LOST","// CARRIER DROPPED","// DECRYPTING...","!! GLITCH !!","0xDEADBEEF","NULL // NULL // NULL","> _"];
+  let transitionState="idle";
+  let firstSwitchDone=false;
+  let transitionFrame=0;
+  let autoGlitchTimer=0;
+  let glitchHeadingTimer=0;
+  let matrixFrame=0;
+  let matrixCanvas=null;
+  let matrixContext=null;
+  let matrixColumns=0;
+  let matrixDrops=[];
+  let matrixLastFrame=0;
+  let glitchNodes=new Set();
 
-  function setLarpyMode(enabled){
-    document.body.classList.toggle("larpy-mode",enabled);
-    if(themeButton){
-      themeButton.setAttribute("aria-pressed",String(enabled));
-      themeButton.classList.toggle("is-active",enabled);
-      const label=themeButton.querySelector(".theme-toggle-label");
-      if(label)label.textContent=enabled?"LARPY ACTIVE":"LARPY MODE";
-      themeButton.setAttribute("aria-label",enabled?"Turn off L.A.R.P.Y. mode (K)":"Turn on L.A.R.P.Y. mode (K)");
-    }
-    try{localStorage.setItem("larpy-theme",enabled?"on":"off");}catch(_error){}
+  const transition=document.createElement("div");
+  transition.id="theme-transition";
+  transition.setAttribute("aria-hidden","true");
+  transition.innerHTML=
+    '<div class="tt-loading"><div class="tt-loading-inner">'+
+      '<div class="tt-loading-eyebrow">// SIGNAL INTERCEPT //</div>'+
+      '<div class="tt-title" id="tt-title">SWITCHING LAYER</div>'+
+      '<div class="tt-loading-bar"><div class="tt-loading-fill" id="tt-fill"></div></div>'+
+      '<div class="tt-loading-meta"><span id="tt-progress">0%</span><span id="tt-label">STANDBY</span></div>'+
+      '<div class="tt-loading-hint">█▒░ RECALIBRATING PHOSPHOR ░▒█</div>'+
+    '</div></div>'+
+    '<div class="tt-sweep" id="tt-sweep"><div class="tt-sweep-band"></div><div class="tt-sweep-tears"></div><div class="tt-sweep-line"></div></div>'+
+    '<div class="tt-flash"></div>';
+  body.appendChild(transition);
+  const sweep=transition.querySelector("#tt-sweep");
+  const loadingTitle=transition.querySelector("#tt-title");
+  const loadingLabel=transition.querySelector("#tt-label");
+  const progress=transition.querySelector("#tt-progress");
+  const fill=transition.querySelector("#tt-fill");
+
+  const crt=document.createElement("div");
+  crt.className="larp-crt-overlay";
+  crt.setAttribute("aria-hidden","true");
+  body.appendChild(crt);
+
+  function isLarp(){return root.classList.contains("larp-mode");}
+  function updateThemeButton(enabled){
+    if(!themeButton)return;
+    themeButton.setAttribute("aria-pressed",String(enabled));
+    themeButton.classList.toggle("is-active",enabled);
+    const label=themeButton.querySelector(".theme-toggle-label");
+    if(label)label.textContent=enabled?"LARP ACTIVE":"LARP MODE";
+    themeButton.setAttribute("aria-label",enabled?"Turn off L.A.R.P.Y. mode (K)":"Turn on L.A.R.P.Y. mode (K)");
+    themeButton.title=enabled?"L.A.R.P.Y. mode active · press K to exit":"L.A.R.P.Y. mode · press K to activate";
   }
-
+  function applyTheme(enabled,persist){
+    root.classList.toggle("larp-mode",enabled);
+    body.classList.toggle("larpy-mode",enabled);
+    updateThemeButton(enabled);
+    if(persist!==false){
+      try{localStorage.setItem("larpy-theme",enabled?"on":"off");}catch(_error){}
+    }
+    if(enabled)activateLarpAtmosphere();
+    else deactivateLarpAtmosphere();
+  }
   let savedTheme="off";
   try{savedTheme=localStorage.getItem("larpy-theme")||"off";}catch(_error){}
-  setLarpyMode(savedTheme==="on");
+  applyTheme(savedTheme==="on",false);
 
-  if(themeButton)themeButton.addEventListener("click",function(){
-    setLarpyMode(!document.body.classList.contains("larpy-mode"));
-  });
+  function scrambleText(element,finalText,duration){
+    const startTime=performance.now();
+    const length=finalText.length;
+    function frame(now){
+      const t=Math.min(1,(now-startTime)/duration);
+      let result="";
+      for(let i=0;i<length;i++){
+        const character=finalText[i];
+        if(character===" "||t*length>=i)result+=character;
+        else result+=SCRAMBLE[Math.floor(Math.random()*SCRAMBLE.length)];
+      }
+      element.textContent=result;
+      if(t<1)requestAnimationFrame(frame);
+      else element.textContent=finalText;
+    }
+    requestAnimationFrame(frame);
+  }
+  function easeInOut(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;}
+  function setSweepY(y){sweep.style.transform="translate3d(0,"+y+"vh,0)";}
+  function finishTransition(){
+    if(transitionFrame)cancelAnimationFrame(transitionFrame);
+    transitionFrame=0;
+    transition.classList.remove("active","phase-loading","phase-sweep","tt-swap","quick");
+    setSweepY(-45);
+    transitionState="idle";
+  }
+  function runSweep(target,duration){
+    transitionState="sweep";
+    transition.classList.remove("phase-loading");
+    transition.classList.add("active","phase-sweep");
+    setSweepY(-45);
+    const startTime=performance.now();
+    let flipped=false;
+    const midpoint=27.5;
+    function step(now){
+      const t=Math.min(1,(now-startTime)/duration);
+      const y=-45+(100+45)*easeInOut(t);
+      setSweepY(y);
+      if(!flipped&&y>=midpoint){
+        applyTheme(target,true);
+        flipped=true;
+        transition.classList.add("tt-swap");
+        window.setTimeout(()=>transition.classList.remove("tt-swap"),360);
+      }
+      if(t<1)transitionFrame=requestAnimationFrame(step);
+      else{
+        if(!flipped)applyTheme(target,true);
+        transitionFrame=0;
+        window.setTimeout(finishTransition,160);
+      }
+    }
+    transitionFrame=requestAnimationFrame(step);
+  }
+  function playFirstSwitch(target){
+    transitionState="loading";
+    transition.classList.add("active","phase-loading");
+    fill.style.width="0%";
+    progress.textContent="0%";
+    loadingTitle.textContent="SWITCHING LAYER";
+    loadingLabel.textContent=target?"L.A.R.P.Y. / PURPLE SIGNAL":"STANDARD / RESTORE";
+    scrambleText(loadingTitle,"SWITCHING LAYER",620);
+    scrambleText(loadingLabel,target?"L.A.R.P.Y. / PURPLE SIGNAL":"STANDARD / RESTORE",1050);
+    const startTime=performance.now();
+    const loadDuration=1250;
+    function load(now){
+      const t=Math.min(1,(now-startTime)/loadDuration);
+      const pct=Math.floor(t*100);
+      progress.textContent=pct+"%";
+      fill.style.width=pct+"%";
+      if(t<1)transitionFrame=requestAnimationFrame(load);
+      else{
+        transitionFrame=0;
+        progress.textContent="100%";
+        fill.style.width="100%";
+        runSweep(target,980);
+      }
+    }
+    transitionFrame=requestAnimationFrame(load);
+  }
+  function switchTheme(){
+    if(transitionState!=="idle")return;
+    const target=!isLarp();
+    if(reducedMotion&&reducedMotion.matches){
+      applyTheme(target,true);
+      firstSwitchDone=true;
+      return;
+    }
+    if(!firstSwitchDone){
+      firstSwitchDone=true;
+      playFirstSwitch(target);
+    }else{
+      transitionState="sweep";
+      transition.classList.add("active","phase-sweep","quick");
+      runSweep(target,680);
+    }
+  }
+  if(themeButton)themeButton.addEventListener("click",switchTheme);
 
-  let glitchTimer=0;
-  let glitchTimeout=0;
-  function triggerGlitch(manual){
-    if(reducedMotion&&reducedMotion.matches&&!manual)return;
-    if(overlay.classList.contains("is-active"))overlay.classList.remove("is-active","is-manual");
-    window.clearTimeout(glitchTimeout);
-    void overlay.offsetWidth;
-    overlay.classList.add("is-active");
-    if(manual)overlay.classList.add("is-manual");
-    glitchTimeout=window.setTimeout(function(){
-      overlay.classList.remove("is-active","is-manual");
-    },manual?620:420);
+  function pickHeadings(){
+    return Array.from(document.querySelectorAll(
+      ".story-hero-copy h1,.page-heading h1,.about-hero h1,.detail-heading h1,.paper-header h1,.cv-header h1"
+    ));
+  }
+  function triggerHeadingGlitch(){
+    const candidates=pickHeadings().filter(el=>!el.classList.contains("fx-glitching"));
+    if(!candidates.length)return;
+    const element=candidates[Math.floor(Math.random()*candidates.length)];
+    element.classList.add("fx-glitching");
+    window.setTimeout(()=>element.classList.remove("fx-glitching"),340);
+  }
+  function stopHeadingGlitchLoop(){
+    if(glitchHeadingTimer)window.clearTimeout(glitchHeadingTimer);
+    glitchHeadingTimer=0;
+  }
+  function scheduleHeadingGlitch(){
+    stopHeadingGlitchLoop();
+    if(!isLarp()||document.hidden||(reducedMotion&&reducedMotion.matches))return;
+    glitchHeadingTimer=window.setTimeout(()=>{
+      if(isLarp()&&!document.hidden)triggerHeadingGlitch();
+      scheduleHeadingGlitch();
+    },7200+Math.random()*7800);
   }
 
-  if(glitchButton)glitchButton.addEventListener("click",function(){triggerGlitch(true);});
-  document.addEventListener("keydown",function(event){
-    if(event.defaultPrevented||event.ctrlKey||event.metaKey||event.altKey)return;
+  function resizeMatrix(){
+    if(!matrixCanvas)return;
+    const ratio=Math.min(window.devicePixelRatio||1,1);
+    matrixCanvas.width=Math.max(1,Math.floor(window.innerWidth*ratio));
+    matrixCanvas.height=Math.max(1,Math.floor(window.innerHeight*ratio));
+    matrixCanvas.style.width=window.innerWidth+"px";
+    matrixCanvas.style.height=window.innerHeight+"px";
+    matrixContext.setTransform(ratio,0,0,ratio,0,0);
+    matrixColumns=Math.ceil(window.innerWidth/17);
+    matrixDrops=Array.from({length:matrixColumns},()=>Math.random()*-45);
+  }
+  function drawMatrix(now){
+    if(!matrixCanvas||!isLarp()||document.hidden){
+      matrixFrame=0;
+      return;
+    }
+    if(now-matrixLastFrame>42){
+      matrixLastFrame=now;
+      matrixContext.fillStyle="rgba(5,2,8,.13)";
+      matrixContext.fillRect(0,0,window.innerWidth,window.innerHeight);
+      matrixContext.font="13px ui-monospace, monospace";
+      matrixContext.textBaseline="top";
+      const chars="01アイウエオ<>{}[]/*+-=$#@!?;:";
+      for(let i=0;i<matrixColumns;i++){
+        const character=chars[Math.floor(Math.random()*chars.length)];
+        const x=i*17;
+        const y=matrixDrops[i]*15;
+        matrixContext.fillStyle="rgba(168,85,247,.42)";
+        matrixContext.fillText(character,x,y);
+        if(y>window.innerHeight&&Math.random()>.987)matrixDrops[i]=0;
+        matrixDrops[i]++;
+      }
+    }
+    matrixFrame=requestAnimationFrame(drawMatrix);
+  }
+  function startMatrix(){
+    if(reducedMotion&&reducedMotion.matches)return;
+    if(document.hidden||matrixFrame)return;
+    if(!matrixCanvas){
+      matrixCanvas=document.createElement("canvas");
+      matrixCanvas.id="larp-matrix";
+      matrixCanvas.setAttribute("aria-hidden","true");
+      body.appendChild(matrixCanvas);
+      matrixContext=matrixCanvas.getContext("2d",{alpha:true});
+      if(!matrixContext){matrixCanvas.remove();matrixCanvas=null;return;}
+      resizeMatrix();
+    }
+    matrixFrame=requestAnimationFrame(drawMatrix);
+  }
+  function stopMatrix(){
+    if(matrixFrame)cancelAnimationFrame(matrixFrame);
+    matrixFrame=0;
+    if(matrixContext&&matrixCanvas)matrixContext.clearRect(0,0,window.innerWidth,window.innerHeight);
+    if(matrixCanvas){matrixCanvas.remove();matrixCanvas=null;matrixContext=null;}
+  }
+  function activateLarpAtmosphere(){
+    startMatrix();
+    scheduleHeadingGlitch();
+  }
+  function deactivateLarpAtmosphere(){
+    stopMatrix();
+    stopHeadingGlitchLoop();
+  }
+  window.addEventListener("resize",resizeMatrix,{passive:true});
+  document.addEventListener("visibilitychange",()=>{
+    if(document.hidden)stopMatrix();
+    else if(isLarp())activateLarpAtmosphere();
+  });
+
+  function scrambleOverlay(element,finalText,duration){
+    const startTime=performance.now();
+    const length=finalText.length;
+    function frame(now){
+      const t=Math.min(1,(now-startTime)/duration);
+      let result="";
+      for(let i=0;i<length;i++){
+        const character=finalText[i];
+        result+=(character===" "||t*length>=i)?character:SCRAMBLE[Math.floor(Math.random()*SCRAMBLE.length)];
+      }
+      element.textContent=result;
+      if(t<1)requestAnimationFrame(frame);
+      else element.textContent=finalText;
+    }
+    requestAnimationFrame(frame);
+  }
+  function buildGlitch(manual){
+    const glitch=document.createElement("div");
+    glitch.className="global-glitch"+(manual?"":" is-auto");
+    glitch.setAttribute("aria-hidden","true");
+    const jitter=document.createElement("div");
+    jitter.className="gg-jitter";
+    glitch.appendChild(jitter);
+    const sliceCount=manual?4+Math.floor(Math.random()*5):2+Math.floor(Math.random()*2);
+    for(let i=0;i<sliceCount;i++){
+      const slice=document.createElement("div");
+      const isRed=Math.random()>.5;
+      slice.className="gg-slice "+(isRed?"r":"b");
+      slice.style.top=(Math.random()*100)+"%";
+      slice.style.height=(manual?3+Math.random()*25:2+Math.random()*13)+"px";
+      slice.style.setProperty("--sx",((Math.random()-.5)*(manual?60:24)).toFixed(1)+"px");
+      slice.style.animationDelay=(Math.random()*.12).toFixed(2)+"s";
+      glitch.appendChild(slice);
+    }
+    const band=document.createElement("div");
+    band.className="gg-band";
+    band.style.top=(20+Math.random()*60)+"%";
+    band.style.setProperty("--by",((Math.random()-.5)*(manual?100:38)).toFixed(0)+"px");
+    glitch.appendChild(band);
+    const roll=document.createElement("div");
+    roll.className="gg-roll";
+    glitch.appendChild(roll);
+    const flash=document.createElement("div");
+    flash.className="gg-flash";
+    glitch.appendChild(flash);
+    const text=document.createElement("div");
+    text.className="gg-scramble";
+    text.textContent=phrases[Math.floor(Math.random()*phrases.length)];
+    glitch.appendChild(text);
+    scrambleOverlay(text,text.textContent,manual?440:300);
+    return glitch;
+  }
+  function triggerGlitch(manual){
+    if(!manual&&reducedMotion&&reducedMotion.matches)return;
+    const glitch=buildGlitch(manual);
+    body.appendChild(glitch);
+    glitchNodes.add(glitch);
+    const app=document.getElementById("app");
+    if(app){
+      app.classList.add("app-glitch-jolt");
+      window.setTimeout(()=>app.classList.remove("app-glitch-jolt"),manual?430:300);
+    }
+    if(isLarp())triggerHeadingGlitch();
+    window.setTimeout(()=>{
+      glitch.remove();
+      glitchNodes.delete(glitch);
+    },manual?850:560);
+  }
+  if(glitchButton)glitchButton.addEventListener("click",()=>triggerGlitch(true));
+
+  document.addEventListener("keydown",event=>{
+    if(event.defaultPrevented||event.repeat||event.ctrlKey||event.metaKey||event.altKey)return;
     const target=event.target;
     if(target&&(target.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName)))return;
+    const palette=document.getElementById("palette");
+    if(palette&&!palette.hidden)return;
     const key=event.key.toLowerCase();
     if(key==="k"){
       event.preventDefault();
-      setLarpyMode(!document.body.classList.contains("larpy-mode"));
+      switchTheme();
     }else if(key==="g"){
       event.preventDefault();
       triggerGlitch(true);
     }
-  });
+  },true);
 
-  glitchTimer=window.setInterval(function(){
-    if(!document.hidden&&!(reducedMotion&&reducedMotion.matches))triggerGlitch(false);
+  autoGlitchTimer=window.setInterval(()=>{
+    if(!document.hidden)triggerGlitch(false);
   },60000);
-  window.addEventListener("pagehide",function(){
-    window.clearInterval(glitchTimer);
-    window.clearTimeout(glitchTimeout);
+  window.addEventListener("pagehide",()=>{
+    if(transitionFrame)cancelAnimationFrame(transitionFrame);
+    window.clearInterval(autoGlitchTimer);
+    stopMatrix();
+    stopHeadingGlitchLoop();
+    glitchNodes.forEach(node=>node.remove());
+    glitchNodes.clear();
   },{once:true});
 }
+
 window.addEventListener("hashchange",render);
 render();
 initExperienceControls();
