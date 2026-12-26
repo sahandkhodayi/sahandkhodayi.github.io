@@ -1579,3 +1579,119 @@ html.larp-mode .research-page:before{
   .research-page:before{height:170px}
   .research-page .paper-sheet{border-radius:14px}
 }
+
+
+/* Complete the same purple system across CV and project-detail routes. */
+html.larp-mode .cv-sheet{
+  border-color:rgba(168,85,247,.28)!important;
+  background:
+    radial-gradient(ellipse at 88% 0%,rgba(124,58,237,.14),transparent 40%),
+    linear-gradient(145deg,rgba(20,8,32,.985),rgba(7,3,13,.99))!important;
+  box-shadow:0 28px 80px rgba(0,0,0,.4),0 0 42px rgba(124,58,237,.06);
+}
+html.larp-mode .cv-header,
+html.larp-mode .cv-summary,
+html.larp-mode .cv-two-col,
+html.larp-mode .cv-footer{
+  border-color:rgba(168,85,247,.2)!important;
+}
+html.larp-mode .cv-summary h2,
+html.larp-mode .cv-block h2,
+html.larp-mode .cv-links a,
+html.larp-mode .cv-project>a{
+  color:#d8b4fe!important;
+}
+html.larp-mode .cv-header p,
+html.larp-mode .cv-summary p,
+html.larp-mode .cv-block>p,
+html.larp-mode .cv-skills dd,
+html.larp-mode .cv-project>p{
+  color:#cbb9dc!important;
+}
+html.larp-mode .cv-skills dt,
+html.larp-mode .cv-project h3{
+  color:#f0e5fc!important;
+}
+html.larp-mode .cv-project,
+html.larp-mode .cv-skills>div{
+  border-color:rgba(168,85,247,.17)!important;
+}
+html.larp-mode .cv-section-head>span,
+html.larp-mode .cv-project>div>span,
+html.larp-mode .cv-footer{
+  color:#a98bc4!important;
+}
+html.larp-mode .cv-toolbar .back-link,
+html.larp-mode .project-detail .back-link{
+  color:#bda2d5!important;
+}
+html.larp-mode .cv-toolbar .back-link:hover,
+html.larp-mode .project-detail .back-link:hover{
+  color:#f0dcff!important;
+}
+
+/* Project-detail routes: headings, specifications, evidence cards and media frames. */
+html.larp-mode .project-detail .detail-hero{
+  border-color:rgba(168,85,247,.2)!important;
+}
+html.larp-mode .detail-question{color:#e0cbed!important}
+html.larp-mode .detail-lead,
+html.larp-mode .spec-row>p,
+html.larp-mode .highlight-grid p,
+html.larp-mode .question-list p{
+  color:#cbb9dc!important;
+}
+html.larp-mode .spec-list,
+html.larp-mode .question-list{
+  border-color:rgba(168,85,247,.22)!important;
+}
+html.larp-mode .spec-row,
+html.larp-mode .question-list>div{
+  border-color:rgba(168,85,247,.18)!important;
+}
+html.larp-mode .spec-row>span,
+html.larp-mode .question-list span,
+html.larp-mode .highlight-grid article>span{
+  color:#d8b4fe!important;
+}
+html.larp-mode .spec-row>b,
+html.larp-mode .highlight-grid h3{
+  color:#f0e5fc!important;
+}
+html.larp-mode .highlight-grid article,
+html.larp-mode .media-grid figure{
+  border-color:rgba(168,85,247,.24)!important;
+  background:linear-gradient(145deg,rgba(25,10,39,.84),rgba(9,4,16,.9))!important;
+}
+html.larp-mode .media-grid figcaption{
+  color:#c2add8!important;
+  border-color:rgba(168,85,247,.2)!important;
+  background:rgba(23,9,36,.94)!important;
+}
+
+/* Project-index cards share the same active-purple surface and readable labels. */
+html.larp-mode .project-grid-page .project-card{
+  border-color:rgba(168,85,247,.23)!important;
+  background:
+    radial-gradient(ellipse at 8% 0%,rgba(124,58,237,.14),transparent 58%),
+    linear-gradient(145deg,rgba(23,9,37,.94),rgba(8,4,15,.97))!important;
+}
+html.larp-mode .project-grid-page .project-card-meta,
+html.larp-mode .project-grid-page .project-card-title>span{
+  color:#d8b4fe!important;
+}
+html.larp-mode .project-grid-page .project-card-meta span:last-child{
+  color:#a98bc4!important;
+}
+html.larp-mode .project-grid-page .project-card-content>p{
+  color:#c6b5d7!important;
+}
+html.larp-mode .project-grid-page .project-tags span{
+  color:#d6b9f1!important;
+  border-color:rgba(192,132,252,.25)!important;
+  background:rgba(91,33,145,.09)!important;
+}
+html.larp-mode .page-heading{
+  border-color:rgba(168,85,247,.2)!important;
+}
+html.larp-mode .page-heading>p{color:#cbb9dc!important}
