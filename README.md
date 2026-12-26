@@ -68,6 +68,8 @@ LAB
 
 ## Current direction
 
-The visual language can keep the existing terminal/amber/LARP atmosphere, but content should feel more like a **playground and clubhouse** than a fake hacker dashboard. Avoid unnecessary jargon, decorative status labels, and visual noise when they do not help the experience.
+LARPSOCIETY is an **AI and systems field journal with an interactive lab**. The visual language is intentionally restrained: cool graphite and blue-grey surfaces, a soft cyan signal color, precise typography, a narrow navigation rail, and quiet ambient grid work. The interface should feel like a modern research workbench, not a fictional hacker dashboard.
 
-The next major step is to turn the existing Lab entries into real interactive experiments, then connect those experiments directly to the Projects pages.
+Keep the experience readable first. Avoid CRT scanlines, full-screen boot sequences, noisy glitches, fake telemetry, and decorative status labels in the default view. Optional LARP-mode interactions and keyboard easter eggs can remain tucked away, but the normal experience should stay calm.
+
+The Lab is the interactive center of the site. Each experiment should focus on one idea, expose its inputs and state, show the mathematics where useful, and clearly distinguish real computation from simulation or toy models. Project pages connect those experiments to the source code and the questions that motivated the work.
