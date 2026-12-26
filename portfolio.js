@@ -487,22 +487,23 @@ let routeTransitionTimer=0;
 let routeTransitionToken=0;
 function renderWithRouteTransition(){
   const target=location.hash||"#/";
-  if(!target.startsWith("#/")||(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)){
+  if(!target.startsWith("#/")){
     render();
     return;
   }
+  const reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const token=++routeTransitionToken;
   window.clearTimeout(routeTransitionTimer);
-  app.classList.remove("route-enter");
-  app.classList.add("route-leave");
+  app.classList.remove("route-enter","route-enter-reduced");
+  app.classList.add(reduced?"route-leave-reduced":"route-leave");
   routeTransitionTimer=window.setTimeout(()=>{
     if(token!==routeTransitionToken)return;
     render();
-    app.classList.remove("route-leave");
-    app.classList.add("route-enter");
+    app.classList.remove("route-leave","route-leave-reduced");
+    app.classList.add(reduced?"route-enter-reduced":"route-enter");
     // Give the browser a frame to commit the new page before starting its entrance.
-    requestAnimationFrame(()=>requestAnimationFrame(()=>app.classList.remove("route-enter")));
-  },145);
+    requestAnimationFrame(()=>requestAnimationFrame(()=>app.classList.remove("route-enter","route-enter-reduced")));
+  },reduced?85:145);
 }
 window.addEventListener("hashchange",renderWithRouteTransition);
 render();
