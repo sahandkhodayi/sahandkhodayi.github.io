@@ -296,15 +296,21 @@ function initExperienceControls(){
     },7200+Math.random()*7800);
   }
 
+  let matrixColumnGap=17;
+  let matrixInterval=42;
+  let matrixMobile=false;
   function resizeMatrix(){
     if(!matrixCanvas)return;
+    matrixMobile=window.matchMedia&&window.matchMedia("(max-width:760px)").matches;
     const ratio=Math.min(window.devicePixelRatio||1,1);
     matrixCanvas.width=Math.max(1,Math.floor(window.innerWidth*ratio));
     matrixCanvas.height=Math.max(1,Math.floor(window.innerHeight*ratio));
     matrixCanvas.style.width=window.innerWidth+"px";
     matrixCanvas.style.height=window.innerHeight+"px";
     matrixContext.setTransform(ratio,0,0,ratio,0,0);
-    matrixColumns=Math.ceil(window.innerWidth/17);
+    matrixColumnGap=matrixMobile?24:17;
+    matrixInterval=matrixMobile?86:42;
+    matrixColumns=Math.ceil(window.innerWidth/matrixColumnGap);
     matrixDrops=Array.from({length:matrixColumns},()=>Math.random()*-45);
   }
   function drawMatrix(now){
@@ -312,17 +318,17 @@ function initExperienceControls(){
       matrixFrame=0;
       return;
     }
-    if(now-matrixLastFrame>42){
+    if(now-matrixLastFrame>matrixInterval){
       matrixLastFrame=now;
       matrixContext.fillStyle="rgba(5,2,8,.13)";
       matrixContext.fillRect(0,0,window.innerWidth,window.innerHeight);
-      matrixContext.font="13px ui-monospace, monospace";
+      matrixContext.font=matrixMobile?"11px ui-monospace, monospace":"13px ui-monospace, monospace";
       matrixContext.textBaseline="top";
       const chars="01アイウエオ<>{}[]/*+-=$#@!?;:";
       for(let i=0;i<matrixColumns;i++){
         const character=chars[Math.floor(Math.random()*chars.length)];
-        const x=i*17;
-        const y=matrixDrops[i]*15;
+        const x=i*matrixColumnGap;
+        const y=matrixDrops[i]*(matrixMobile?17:15);
         matrixContext.fillStyle="rgba(168,85,247,.42)";
         matrixContext.fillText(character,x,y);
         if(y>window.innerHeight&&Math.random()>.987)matrixDrops[i]=0;

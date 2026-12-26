@@ -101,7 +101,8 @@ async function loadThreeEngine() {
         antialias: true,
         powerPreference: "high-performance"
       });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.7));
+      const mobileViewport = window.matchMedia("(max-width: 760px)").matches;
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, mobileViewport ? 1.2 : 1.7));
       renderer.outputColorSpace = THREE.SRGBColorSpace;
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
       renderer.toneMappingExposure = 1.18;
