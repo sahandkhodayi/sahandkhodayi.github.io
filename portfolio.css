@@ -60,3 +60,11 @@ body{padding-left:var(--rail)}
 @media(max-width:760px){.research-feature-body{grid-template-columns:1fr;gap:15px}.research-metrics{grid-template-columns:repeat(3,1fr);gap:10px;border-left:0;border-top:1px solid var(--line);padding:12px 0 0}.research-metrics div{border-bottom:0}.research-figures{grid-template-columns:1fr}.research-figures img{height:auto;max-height:300px}.knowledge-list{grid-template-columns:1fr}.research-next{display:block}.research-next p{margin-top:10px}}
 
 .work-index-link{display:inline-block;margin-top:22px}
+
+/* Research assets are first-party local SVGs; no third-party image CDN dependency. */
+.research-figures img{background:#071a29;object-fit:contain;border-color:rgba(104,217,243,.18)}
+.research-page .page-heading{max-width:820px}
+.research-page .research-feature{margin-bottom:70px}
+.research-page .research-feature-body>div:first-child>p+p{margin-top:12px}
+.research-page .research-figures{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:760px){.research-page .research-figures{grid-template-columns:1fr}}
