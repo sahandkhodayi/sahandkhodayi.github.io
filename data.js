@@ -1,10 +1,10 @@
 window.SITE = {
   name: "sahand khodayi",
   handle: "sahand",
-  identity: "ai / mathematics / c / systems",
+  identity: "ai / machine learning / mathematics / c / systems",
   motto: "build it. break it. understand it.",
   github: "https://github.com/sahandkhodayi",
-  email: "kingicebear8585@"
+  email: ""
 };
 
 window.PROJECTS = [
@@ -40,6 +40,65 @@ window.PROJECTS = [
     spec: [["framework", "PyTorch"], ["model", "MLP"], ["encoding", "Fourier features"], ["activation", "Tanh"], ["source", "github.com/sahandkhodayi/Math-function-approximation-with-NN"]],
     pipeline: [["function", "define f(x)"], ["sample", "generate data"], ["encode", "Fourier features"], ["train", "MLP"], ["inspect", "compare curves"]],
     questions: ["Why are high-frequency functions harder?", "What changes when the input representation changes?"], related: ["002", "004"]
+  },
+  {
+    id: "005",
+    slug: "black-hole-lab",
+    title: "Black Hole Lab",
+    blurb: "An interactive study of photon trajectories around a Schwarzschild black hole, using numerical integration and machine-learning model comparisons.",
+    tags: ["physics", "numerical methods", "mlp", "ppo"],
+    status: "built",
+    repo: "https://github.com/sahandkhodayi/Black-Hole",
+    demo: "https://larpsociety.ir/Black-Hole/",
+    spec: [
+      ["problem", "photon trajectories in Schwarzschild spacetime"],
+      ["reference", "numerical integration with SciPy solve_ivp / DOP853"],
+      ["models", "supervised MLP and teacher-guided PPO"],
+      ["evaluation", "autoregressive comparison on held-out photon trajectories"],
+      ["scope", "approximating numerical reference trajectories, not replacing the solver"]
+    ],
+    pipeline: [
+      ["derive", "write the photon-orbit differential equation"],
+      ["simulate", "generate reference trajectories with DOP853"],
+      ["prepare", "split complete trajectories for evaluation"],
+      ["train", "fit MLP and PPO models"],
+      ["compare", "inspect prediction error and trajectory behavior"]
+    ],
+    questions: [
+      "How accurately can a learned model approximate a numerical reference trajectory?",
+      "How does supervised next-state prediction compare with teacher-guided reinforcement learning?",
+      "What do the test results say — and what do they not justify claiming?"
+    ],
+    related: []
+  },
+  {
+    id: "006",
+    slug: "larpy",
+    title: "L.A.R.P.Y.",
+    blurb: "A native desktop study companion with streaming AI chat, local conversation history, screenshot capture, and optional on-device OCR.",
+    tags: ["python", "pyside6", "desktop", "llm api", "ocr"],
+    status: "active",
+    repo: "https://github.com/sahandkhodayi/L.A.R.P.Y",
+    spec: [
+      ["interface", "native PySide6 / Qt Widgets desktop application"],
+      ["assistant", "streaming chat through an OpenAI-compatible API"],
+      ["history", "local SQLite conversation persistence"],
+      ["snapshot", "screen capture and image import for study workflows"],
+      ["ocr", "optional local Pix2Text CPU extraction; extracted text is reviewed before sending"]
+    ],
+    pipeline: [
+      ["ask", "send a question from the desktop chat"],
+      ["stream", "receive the assistant response incrementally"],
+      ["capture", "attach a screenshot or imported study page"],
+      ["extract", "run optional local OCR and review its output"],
+      ["continue", "use the extracted text in the same conversation"]
+    ],
+    questions: [
+      "How should a desktop assistant keep interaction fast without sacrificing reliability?",
+      "How can screenshot reading remain explicit and local before text reaches a cloud model?",
+      "Which parts of the workflow deserve native desktop integration?"
+    ],
+    related: []
   }
 ];
 
@@ -121,29 +180,5 @@ window.MEMBERS = [
 // people's submissions. Uploads/accounts from other users need a backend
 // (auth, storage, moderation) — a genuinely separate build from this static
 // site; this is yours to write in the meantime.
-window.NEWS = [
-  {
-    id: "003",
-    tag: "osint",
-    title: "Starting point: passive recon methodology",
-    date: "2026-09-10",
-    body: "TODO — replace with your actual write-up: passive vs active collection, first tools/sources you're working through, what you're testing them against.",
-    ref: null
-  },
-  {
-    id: "002",
-    tag: "systems",
-    title: "Why the inference path had to leave PyTorch",
-    date: "2026-08-XX",
-    body: "TODO — the real story behind moving Number Guesser's forward pass to C: what broke first, what you had to learn about memory layout to fix it.",
-    ref: "#/projects/number-guesser"
-  },
-  {
-    id: "001",
-    tag: "ai",
-    title: "lab[001] closed: PyTorch \u2194 C parity",
-    date: "2026-08-XX",
-    body: "TODO — summarize the actual result: tolerance achieved, what mismatched first, what fixed it.",
-    ref: "#/lab"
-  }
-];
+// No placeholder posts: dispatches appear only after a real write-up is published.
+window.NEWS = [];
