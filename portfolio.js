@@ -12,7 +12,7 @@ const MEDIA={
 "nn-from-scratch":[["image","/media/nn-from-scratch/gui2%20(1).jpg","Interactive neural network interface"]],
 "ml-models-from-scratch":[["image","/media/ml-models-from-scratch/data.png","Training data and regression setup"],["image","/media/ml-models-from-scratch/logistic%20(1).png","Logistic regression visualization"]],
 "math-network":[["image","/media/math-network/photo_2026-09-19_17-52-15.jpg","Math Network experiment"],["video","/media/math-network/Recording%202026-09-19%20175009.mp4","Math Network training run"]],
-"black-hole-lab":[["image","/media/research/schwarzschild-trajectories.svg","DOP853 reference photon trajectories"],["image","/media/research/mlp-ppo-test-comparison.svg","MLP autoregressive rollout validation"],["image","/media/research/research-pipeline.svg","Predicted trajectories vs numerical reference"],["image","/media/research/research-pipeline.svg","Adaptive PPO validation experiment"]]
+"black-hole-lab":[["image","/media/research/schwarzschild-trajectories.svg","Photon trajectories around a Schwarzschild black hole"],["image","/media/research/mlp-ppo-test-comparison.svg","MLP vs PPO held-out test error"],["image","/media/research/research-pipeline.svg","Black Hole Lab research pipeline"]]
 };
 const app=document.getElementById("app");
 function esc(s){return String(s||"").replace(/[&<>\"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c];});}
