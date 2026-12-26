@@ -115,7 +115,7 @@ window.PROJECTS = [
       "Why are high-frequency functions harder?",
       "What changes when the input representation changes?",
     ],
-  },,
+  },
   {
     id: "005",
     slug: "black-hole-lab",
