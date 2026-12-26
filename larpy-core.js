@@ -195,6 +195,8 @@
           if (major) longTicks.setMatrixAt(majorIndex++, dummy.matrix);
           else ticks.setMatrixAt(minorIndex++, dummy.matrix);
         }
+        ticks.instanceMatrix.needsUpdate = true;
+        longTicks.instanceMatrix.needsUpdate = true;
         group.add(ticks, longTicks);
 
         const boltCount = options.bolts || 12;
