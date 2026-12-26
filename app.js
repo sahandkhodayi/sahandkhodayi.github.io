@@ -15,74 +15,37 @@ const project = slug => PROJECTS.find(p => p.slug === slug);
    VIEWS
    ============================================================ */
 function Home(){
-  const featured = PROJECTS[0];
+  const featured=PROJECTS[0], count=String(PROJECTS.length).padStart(2,'0');
   return `<div class="page"><div class="wrap">
     <section class="home">
-      <div class="hero-copy">
-        <h1>I build things.<br><em>Then I break them.</em></h1>
-        <p>Then I try to understand why. ML, mathematics, C, systems — mostly by making them interactive so other people can poke at them too.</p>
-        <div class="hero-actions">
-          <a class="pill hot" href="#/lab">enter the lab →</a>
-          <a class="pill" href="#/projects">projects</a>
-          <a class="pill" href="https://github.com/sahandkhodayi" target="_blank" rel="noopener">github ↗</a>
+      <div class="hero-top"><span class="eyebrow">LARPSOCIETY / FIELD NOTES</span><span class="hero-state"><i></i> OPEN SYSTEM</span></div>
+      <div class="hero-layout">
+        <div class="hero-copy">
+          <h1>AI from the model<br><em>down to the machine.</em></h1>
+          <p>Projects and interactive experiments across machine learning, mathematics, computer vision, C, and low-level systems. I build to understand the mechanisms — then make the interesting parts something you can explore.</p>
+          <div class="hero-actions"><a class="pill hot" href="#/lab">Explore the lab <span>↗</span></a><a class="pill" href="#/projects">Selected projects</a></div>
         </div>
+        <aside class="focus-panel" aria-label="Research areas">
+          <div class="focus-head"><span>Research areas</span><span>01—03</span></div>
+          <div class="focus-item"><span>01</span><div><b>AI / Machine Learning</b><small>neural networks · learning · vision</small></div></div>
+          <div class="focus-item"><span>02</span><div><b>Mathematics</b><small>linear algebra · calculus · optimization</small></div></div>
+          <div class="focus-item"><span>03</span><div><b>Systems / C</b><small>memory · operating systems · internals</small></div></div>
+        </aside>
       </div>
     </section>
-
-    <section class="home-block">
-      <div class="hb-label">profile</div>
-      <div>
-        <h2>Who is Sahand?</h2>
-        <p>AI / ML · mathematics · C / systems. Short version: I take things apart to see how they work, then try to rebuild them so other people can play with them too.</p>
-      </div>
-      <a class="hb-action" href="#/about">read about →</a>
-    </section>
-
-    <section class="home-block">
-      <div class="hb-label">featured</div>
-      <div>
-        <h2>${esc(featured.title)}</h2>
-        <p>${esc(featured.question)}</p>
-      </div>
-      <a class="hb-action" href="#/lab">play with the CNN →</a>
-    </section>
-
-    <section class="home-block">
-      <div class="hb-label">writeups</div>
-      <div>
-        <h2>Four projects. Four questions.</h2>
-        <p>Every project page is: what was the question → what did you build → what broke → what did you learn.</p>
-      </div>
-      <a class="hb-action" href="#/projects">read the writeups →</a>
-    </section>
+    <section class="home-block"><div class="hb-label">01 / Featured lab</div><div><h2>Touch the machinery.</h2><p>Focused experiments that turn the hidden steps of a model or algorithm into something you can manipulate and inspect.</p></div><a class="hb-action" href="#/lab">Enter the lab</a></section>
+    <section class="home-block"><div class="hb-label">02 / Current work</div><div><h2>${esc(featured.title)}</h2><p>${esc(featured.question)} The project write-up connects the idea, implementation, and interactive reconstruction.</p></div><a class="hb-action" href="#/projects/${featured.slug}">Open project</a></section>
+    <section class="home-block"><div class="hb-label">03 / Project index</div><div><h2>${count} projects and experiments.</h2><p>From neural networks built from scratch to native AI tools and the systems beneath software. Each entry starts with a technical question.</p></div><a class="hb-action" href="#/projects">Browse projects</a></section>
   </div></div>`;
 }
 
 function Lab(){
-  return `<div class="page"><div class="wrap">
-    <div class="big-title">
-      <h1>Touch the<br><em>machinery.</em></h1>
-      <p>Each demo is a playable reconstruction of a real project. Labels tell you whether the math is running for real or is a visualization.</p>
-    </div>
-    <div id="lab-mounts"></div>
-  </div></div>`;
+  return `<div class="page"><div class="wrap"><div class="big-title"><span class="label">Interactive experiments</span><h1>Touch the<br><em>machinery.</em></h1><p>Move an input, change a parameter, step through a computation, and inspect what changes. Each demo identifies whether it is a real computation, a simulation, or a toy model.</p></div><div id="lab-mounts"></div></div></div>`;
 }
 
 function Projects(){
-  return `<div class="page"><div class="wrap">
-    <div class="big-title">
-      <h1>Things made<br>to understand.</h1>
-      <p>Each project started as a question I couldn't answer without building it.</p>
-    </div>
-    <div class="project-grid">
-      ${PROJECTS.map(p => `
-        <a class="card" href="#/projects/${p.slug}">
-          <div class="card-top"><span>${esc(p.title)}</span><span class="card-arrow">↗</span></div>
-          <p>${esc(p.question)}</p>
-          <span class="small-link">read more →</span>
-        </a>
-      `).join('')}
-    </div>
+  return `<div class="page"><div class="wrap"><div class="big-title"><span class="label">Project index</span><h1>Things made<br><em>to understand.</em></h1><p>Each project began as a question that was easier to answer by building something. Open an entry for its pipeline, experiments, media, and source.</p></div>
+    <div class="project-grid">${PROJECTS.map((p,i)=>`<a class="card" href="#/projects/${p.slug}"><span class="card-index">${String(i+1).padStart(2,'0')}</span><div class="card-top"><span>${esc(p.title)}</span><span class="card-arrow">↗</span></div><p>${esc(p.question)}</p><span class="small-link">${p.tags.slice(0,3).map(esc).join(' · ')}</span></a>`).join('')}</div>
   </div></div>`;
 }
 
@@ -112,111 +75,49 @@ function renderMedia(slug){
 }
 
 function ProjectDetail(slug){
-  const p = project(slug || subroute());
-  if (!p) return `<div class="page"><div class="wrap">
-    <div class="big-title">
-      <h1>Wrong rabbit hole.</h1>
-      <a href="#/projects" class="pill">back to projects →</a>
-    </div>
-  </div></div>`;
-
-  return `<div class="page"><div class="wrap">
-    <div class="project-detail">
-      <a href="#/projects" class="back-link">← projects</a>
-      <span class="label">${esc(p.id)} · ${esc(p.status)}</span>
-      <h1>${esc(p.title)}</h1>
-      <div class="question-lead">${esc(p.question)}</div>
-      <p class="lead">${esc(p.blurb)}</p>
-      <div class="tags">${p.tags.map(t => `<span>${esc(t)}</span>`).join('')}</div>
-
-      ${renderMedia(p.slug)}
-
-      <div class="detail-grid">
-        <div>
-          <h3>the pipeline</h3>
-          ${p.spec.map(x => `<div class="step"><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join('')}
-        </div>
-        <div>
-          <h3>what you can try</h3>
-          ${p.experiments.map(e => `
-            <div class="experiment-row">
-              <b>${esc(e.title)}</b>
-              <span>${esc(e.body)}</span>
-            </div>
-          `).join('')}
-          <a class="pill hot" href="#/lab">play with it in the lab →</a>
-        </div>
-      </div>
-
-      <div class="detail-grid">
-        <div>
-          <h3>questions</h3>
-          ${p.questions.map((q,i) => `<div class="question"><span>Q0${i+1}</span>${esc(q)}</div>`).join('')}
-        </div>
-        <div>
-          <h3>source</h3>
-          <p class="dim">Everything above is real. The source lives on GitHub.</p>
-          <a class="pill hot" href="https://${esc(p.source)}" target="_blank" rel="noopener">open source ↗</a>
-        </div>
-      </div>
-    </div>
-  </div></div>`;
+  const p=project(slug||subroute());
+  if(!p)return `<div class="page"><div class="wrap"><div class="big-title"><span class="label">404 / Project not found</span><h1>Wrong rabbit hole.</h1><a href="#/projects" class="pill">Back to projects →</a></div></div></div>`;
+  const sourceUrl=p.source?(p.source.startsWith('http')?p.source:'https://'+p.source):'';
+  return `<div class="page"><div class="wrap"><div class="project-detail">
+    <a href="#/projects" class="back-link">Projects</a><span class="label">${esc(p.id)} · ${esc(p.status)}</span><h1>${esc(p.title)}</h1>
+    <div class="question-lead">${esc(p.question)}</div><p class="lead">${esc(p.blurb)}</p><div class="tags">${p.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div>
+    ${renderMedia(p.slug)}
+    <div class="detail-grid"><div><h3>The pipeline</h3>${p.spec.map(x=>`<div class="step"><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join('')}</div>
+    <div><h3>Experiments</h3>${(p.experiments||[]).map(e=>`<div class="experiment-row"><b>${esc(e.title)}</b><span>${esc(e.body)}</span></div>`).join('')}${p.lab?`<a class="pill hot" href="#/lab">Explore the interactive lab →</a>`:''}</div></div>
+    <div class="detail-grid"><div><h3>Questions</h3>${(p.questions||[]).map((q,i)=>`<div class="question"><span>Q${String(i+1).padStart(2,'0')}</span>${esc(q)}</div>`).join('')}</div>
+    <div><h3>Source</h3><p class="dim">Implementation, history, and technical details live in the public repository.</p>${sourceUrl?`<a class="pill hot" href="${esc(sourceUrl)}" target="_blank" rel="noopener noreferrer">Open repository ↗</a>`:''}${p.demo?`<a class="pill" href="${esc(p.demo)}" target="_blank" rel="noopener noreferrer">Open live demo ↗</a>`:''}</div></div>
+  </div></div></div>`;
 }
 
 function About(){
-  return `<div class="page"><div class="wrap">
-    <div class="portfolio">
-      <span class="label">about</span>
-      <h1>SAHAND<br><em>KHODAIE</em></h1>
-      <p class="lead">AI / ML · Computer Vision · low level / systems</p>
-      <p class="bio">I build things to understand how they work — from neural networks and mathematical ideas down to the C code and systems underneath them. This site is where that work becomes playable.</p>
-      <div class="portfolio-actions">
-        <a class="pill hot" href="https://github.com/sahandkhodayi" target="_blank" rel="noopener">github ↗</a>
-        <a class="pill" href="#/lab">the lab</a>
-        <a class="pill" href="#/projects">projects</a>
-      </div>
-      <div class="portfolio-work">
-        <h2>selected work</h2>
-        ${PROJECTS.map(p => `
-          <a href="#/projects/${p.slug}">
-            <span>${esc(p.id)}</span>
-            <b>${esc(p.title)}</b>
-            <small>${esc(p.tags.join(' · '))}</small>
-            <i>↗</i>
-          </a>
-        `).join('')}
-      </div>
-    </div>
-  </div></div>`;
+  return `<div class="page"><div class="wrap"><div class="portfolio">
+    <span class="label">About the operator</span><h1>SAHAND<br><em>KHODAYI</em></h1>
+    <p class="lead">AI / Machine Learning · Mathematics · C / Systems</p>
+    <p class="bio">I am a computer engineering student interested in understanding intelligent systems from the mathematics behind learning to the software and hardware underneath them. This site is a public workbench: projects, experiments, and explanations built while learning.</p>
+    <div class="portfolio-actions"><a class="pill hot" href="https://github.com/sahandkhodayi" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a class="pill" href="#/lab">The lab</a><a class="pill" href="#/projects">Projects</a></div>
+    <div class="portfolio-work"><h2>Selected work</h2>${PROJECTS.map(p=>`<a href="#/projects/${p.slug}"><span>${esc(p.id)}</span><b>${esc(p.title)}</b><small>${esc(p.tags.join(' · '))}</small><i>↗</i></a>`).join('')}</div>
+  </div></div></div>`;
 }
 
 /* ============================================================
    RENDER
    ============================================================ */
 function render(){
-  const r = route();
-  const sub = subroute();
-
+  const r=route(),sub=subroute();
   let view;
-  if (r === 'projects' && sub){
-    view = () => ProjectDetail(sub);
-  } else {
-    view = {
-      home: Home,
-      lab: Lab,
-      projects: Projects,
-      about: About,
-    }[r] || Home;
-  }
-
-  app.innerHTML = view();
-  document.querySelectorAll('nav a').forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#/' + r));
-  window.scrollTo(0, 0);
+  if(r==='projects'&&sub)view=()=>ProjectDetail(sub);
+  else view={home:Home,lab:Lab,projects:Projects,about:About}[r]||Home;
+  if(!app)return;
+  app.innerHTML=view();
+  document.querySelectorAll('#nav a').forEach(a=>{
+    const href=a.getAttribute('href'),active=href==='#/'+r||(r==='home'&&href==='#/');
+    a.classList.toggle('active',active);
+    if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+  });
+  document.title=r==='projects'&&sub?(project(sub)?.title||'Project')+' — LARPSOCIETY':({home:'LARPSOCIETY — AI / Systems / Experiments',lab:'Lab — LARPSOCIETY',projects:'Projects — LARPSOCIETY',about:'About — LARPSOCIETY'}[r]||'LARPSOCIETY');
+  window.scrollTo(0,0);
   startClock();
-
-  if (r === 'lab'){
-    window.dispatchEvent(new CustomEvent('lab:mount'));
-  }
+  if(r==='lab')window.dispatchEvent(new CustomEvent('lab:mount'));
 }
 
 /* ============================================================
