@@ -1,6 +1,7 @@
 /* LARPSOCIETY — quiet, technical, cool-toned */
 :root{
   --bg:#172832;
+  --bg2:#1d303a;
   --bg-deep:#101b22;
   --bg-top:#213641;
   --panel:rgba(255,255,255,.045);
@@ -203,6 +204,7 @@ button{color:inherit}
   text-decoration:none;transition:background .18s,padding .18s;
 }
 .card:hover{padding-left:12px;background:rgba(255,255,255,.025)}
+.card-index{grid-column:1;color:var(--fg4);font:9px/1.4 var(--mono);letter-spacing:.08em}
 .card-top{display:contents}
 .card-top>span:first-child{grid-column:2;color:var(--fg);font-size:14px;font-weight:500}
 .card-arrow{grid-column:4;color:var(--accent);font:11px/1 var(--mono)}
