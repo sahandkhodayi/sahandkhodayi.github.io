@@ -82,6 +82,7 @@ if(!window._storyScrollBound){window.addEventListener("scroll",function(){if(win
 window._storyScrollUpdate=update;update();
 }
 function syncRouteNavigation(page){
+  document.documentElement.dataset.route=page;
   var links=Array.from(document.querySelectorAll("#nav a"));
   links.forEach(function(link){
     var route=link.getAttribute("data-route-link");
@@ -484,6 +485,7 @@ function initExperienceControls(){
 }
 
 let routeTransitionTimer=0;
+let routeAnimationCleanupTimer=0;
 let routeTransitionToken=0;
 function renderWithRouteTransition(){
   const target=location.hash||"#/";
@@ -492,8 +494,10 @@ function renderWithRouteTransition(){
     return;
   }
   const reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const isResearch=target==="#/research"||target.startsWith("#/research?")||target.startsWith("#/research/");
   const token=++routeTransitionToken;
   window.clearTimeout(routeTransitionTimer);
+  window.clearTimeout(routeAnimationCleanupTimer);
   app.classList.remove("route-enter","route-enter-reduced");
   app.classList.add(reduced?"route-leave-reduced":"route-leave");
   routeTransitionTimer=window.setTimeout(()=>{
@@ -501,8 +505,16 @@ function renderWithRouteTransition(){
     render();
     app.classList.remove("route-leave","route-leave-reduced");
     app.classList.add(reduced?"route-enter-reduced":"route-enter");
-    // Give the browser a frame to commit the new page before starting its entrance.
-    requestAnimationFrame(()=>requestAnimationFrame(()=>app.classList.remove("route-enter","route-enter-reduced")));
+    // Keep the entry class for the full animation duration. Removing it after two
+    // animation frames cancelled the Research reveal before it could be seen.
+    const animationDuration=reduced?650:(isResearch?1900:950);
+    requestAnimationFrame(()=>{
+      requestAnimationFrame(()=>{
+        routeAnimationCleanupTimer=window.setTimeout(()=>{
+          if(token===routeTransitionToken)app.classList.remove("route-enter","route-enter-reduced");
+        },animationDuration);
+      });
+    });
   },reduced?85:145);
 }
 window.addEventListener("hashchange",renderWithRouteTransition);

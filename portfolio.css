@@ -1741,3 +1741,99 @@ html.larp-mode .page-heading>p{color:#cbb9dc!important}
   from{opacity:.55}
   to{opacity:1}
 }
+
+
+/* Navigation state is route-specific: CV only glows on the CV page. */
+.site-header nav a.nav-cv{
+  color:var(--muted)!important;
+  text-shadow:none!important;
+}
+.site-header nav a.nav-cv:after{
+  right:100%!important;
+  box-shadow:none!important;
+}
+.site-header nav a.nav-cv:hover,
+.site-header nav a.nav-cv.active{
+  color:var(--text)!important;
+}
+.site-header nav a.nav-cv:hover:after,
+.site-header nav a.nav-cv.active:after{
+  right:0!important;
+}
+html.larp-mode .site-header nav a.nav-cv:not(.active){
+  color:#987bb3!important;
+  text-shadow:none!important;
+}
+html.larp-mode .site-header nav a.nav-cv:not(.active):after{
+  right:100%!important;
+  box-shadow:none!important;
+}
+html[data-route="cv"] .site-header nav a.nav-cv,
+html[data-route="cv"] .site-header nav a.nav-cv.active{
+  color:var(--cyan)!important;
+}
+html.larp-mode[data-route="cv"] .site-header nav a.nav-cv,
+html.larp-mode[data-route="cv"] .site-header nav a.nav-cv.active{
+  color:#e9d5ff!important;
+  text-shadow:0 0 16px rgba(192,132,252,.42)!important;
+}
+html[data-route="research"] .site-header nav a.nav-cv,
+html[data-route="research"] .site-header nav a.nav-cv:hover,
+html[data-route="research"] .site-header nav a.nav-cv:not(.active){
+  color:var(--muted)!important;
+  text-shadow:none!important;
+}
+html[data-route="research"] .site-header nav a.nav-cv:after,
+html[data-route="research"] .site-header nav a.nav-cv:hover:after{
+  right:100%!important;box-shadow:none!important;
+}
+html.larp-mode[data-route="research"] .site-header nav a.nav-cv,
+html.larp-mode[data-route="research"] .site-header nav a.nav-cv:hover{
+  color:#987bb3!important;text-shadow:none!important;
+}
+
+/* Research arrival: the view opens through a purple signal aperture, not a quick fade. */
+#app.route-enter>.research-page:after{
+  content:"";
+  position:fixed;
+  z-index:130;
+  pointer-events:none;
+  left:-55vmax;top:-55vmax;
+  width:210vmax;height:210vmax;
+  opacity:0;
+  transform:scale(.12) rotate(-12deg);
+  transform-origin:50% 50%;
+  background:
+    radial-gradient(circle at 50% 50%,
+      transparent 0 24.3%,
+      rgba(233,213,255,.92) 24.5%,
+      rgba(192,132,252,.62) 24.8%,
+      rgba(168,85,247,.13) 25.2%,
+      transparent 26.1%),
+    radial-gradient(circle at 50% 50%,
+      transparent 0 38%,
+      rgba(168,85,247,.24) 38.15%,
+      transparent 38.7%),
+    repeating-linear-gradient(0deg,
+      transparent 0 8px,
+      rgba(192,132,252,.07) 8px 9px,
+      transparent 9px 17px),
+    linear-gradient(135deg,rgba(20,7,32,.16),rgba(8,3,14,.36));
+  mix-blend-mode:screen;
+  animation:research-aperture-open 1.55s cubic-bezier(.14,.74,.18,1) .02s both;
+}
+#app.route-enter>.research-page .paper-sheet{
+  animation:research-sheet-arrive 1s cubic-bezier(.16,.76,.24,1) .18s both!important;
+}
+#app.route-enter>.research-page:before{
+  animation:research-top-glow 1.6s ease-out .12s both!important;
+}
+@keyframes research-aperture-open{
+  0%{opacity:0;transform:scale(.12) rotate(-12deg);filter:blur(14px)}
+  15%{opacity:.9;filter:blur(1px)}
+  58%{opacity:.54;filter:blur(0)}
+  100%{opacity:0;transform:scale(1.18) rotate(3deg);filter:blur(9px)}
+}
+@media(prefers-reduced-motion:reduce){
+  #app.route-enter>.research-page:after{animation:research-reduced-fade .32s ease-out both}
+}
