@@ -20,9 +20,9 @@ The old interactive Lab route, navigation, and unused demo scripts have been rem
 
 ## Media
 
-- media/project-cover-atlas.webp contains the generated project artwork and workstation illustration, composed as an eight-panel atlas and cropped through CSS background positioning.
+- Each project has its own local SVG cover in media/project-art/. Covers are loaded with ordinary image elements rather than CSS atlas cropping, so each asset can be checked and replaced independently.
 - The /cv route is an updated, printable English summary of the Persian CV. Use the Print / Save as PDF control to export a copy.
-- media/ also contains real project screenshots and a Math Network recording, alongside the generated artwork atlas.
+- media/ also contains real project screenshots, the Math Network recording, and local Black Hole Lab research figures. The paper-style research page is available at #/research; its source summary is stored in research/black-hole-lab/.
 
 ## Structure
 
