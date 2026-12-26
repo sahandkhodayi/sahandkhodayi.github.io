@@ -162,6 +162,9 @@ function initExperienceControls(){
   crt.setAttribute("aria-hidden","true");
   body.appendChild(crt);
 
+  let matrixColumnGap=17;
+  let matrixInterval=42;
+  let matrixMobile=false;
   function isLarp(){return root.classList.contains("larp-mode");}
   function updateThemeButton(enabled){
     if(!themeButton)return;
@@ -179,8 +182,8 @@ function initExperienceControls(){
     if(persist!==false){
       try{localStorage.setItem("larpy-theme",enabled?"on":"off");}catch(_error){}
     }
-    if(enabled)activateLarpAtmosphere();
-    else deactivateLarpAtmosphere();
+    try{if(enabled)activateLarpAtmosphere();else deactivateLarpAtmosphere();}
+    catch(error){console.warn("Optional L.A.R.P.Y. ambience failed to initialize; controls remain active.",error);}
   }
   let savedTheme="off";
   try{savedTheme=localStorage.getItem("larpy-theme")||"off";}catch(_error){}
@@ -309,9 +312,6 @@ function initExperienceControls(){
     },7200+Math.random()*7800);
   }
 
-  let matrixColumnGap=17;
-  let matrixInterval=42;
-  let matrixMobile=false;
   function resizeMatrix(){
     if(!matrixCanvas)return;
     matrixMobile=window.matchMedia&&window.matchMedia("(max-width:760px)").matches;
@@ -483,6 +483,27 @@ function initExperienceControls(){
   },{once:true});
 }
 
-window.addEventListener("hashchange",render);
+let routeTransitionTimer=0;
+let routeTransitionToken=0;
+function renderWithRouteTransition(){
+  const target=location.hash||"#/";
+  if(!target.startsWith("#/")||(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)){
+    render();
+    return;
+  }
+  const token=++routeTransitionToken;
+  window.clearTimeout(routeTransitionTimer);
+  app.classList.remove("route-enter");
+  app.classList.add("route-leave");
+  routeTransitionTimer=window.setTimeout(()=>{
+    if(token!==routeTransitionToken)return;
+    render();
+    app.classList.remove("route-leave");
+    app.classList.add("route-enter");
+    // Give the browser a frame to commit the new page before starting its entrance.
+    requestAnimationFrame(()=>requestAnimationFrame(()=>app.classList.remove("route-enter")));
+  },145);
+}
+window.addEventListener("hashchange",renderWithRouteTransition);
 render();
 initExperienceControls();
