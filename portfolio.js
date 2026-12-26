@@ -19,7 +19,7 @@ const MEDIA={
 ["image","/media/project-assets/black-hole-heldout-error.png","Held-out error by test ray"]
 ],
 "nn-from-scratch":[["image","/media/project-assets/nn-from-scratch-gui.jpg","Neural Network Playground — actual project GUI"]],
-"number-guesser":[["image","/media/project-assets/number-guesser.jpg","Number Guesser Pro — actual desktop application screenshot"]],
+"number-guesser":[["image","/media/project-assets/number-guesser-demo.gif","Number Guesser Pro — actual desktop application screenshot"]],
 "ml-models-from-scratch":[
 ["image","/media/project-assets/ml-models-graph.png","Optimization graph from the Machine Learning Models repository"],
 ["image","/media/ml-models-from-scratch/data.png","Training data and regression setup"],
@@ -33,7 +33,7 @@ const ART_FILES={
 larpy:"/media/project-assets/larpy-icon.png",
 blackhole:"/media/project-assets/black-hole-rays.png",
 neural:"/media/project-assets/nn-from-scratch-gui.jpg",
-vision:"/media/project-assets/number-guesser.jpg",
+vision:"/media/project-assets/number-guesser-demo.gif",
 regression:"/media/project-assets/ml-models-graph.png",
 fourier:"/media/math-network/photo_2026-09-19_17-52-15.jpg",
 computer:"/media/project-assets/larpy-icon.png"
