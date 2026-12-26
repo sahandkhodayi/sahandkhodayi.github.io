@@ -58,3 +58,5 @@ body{padding-left:var(--rail)}
 .knowledge-list span{display:block;margin-top:3px;color:var(--dim);font-size:10px;line-height:1.65}
 .media-grid img{display:block;width:100%;height:auto;max-height:620px;object-fit:contain;background:#f7f8fa;border:1px solid var(--line);border-radius:8px}
 @media(max-width:760px){.research-feature-body{grid-template-columns:1fr;gap:15px}.research-metrics{grid-template-columns:repeat(3,1fr);gap:10px;border-left:0;border-top:1px solid var(--line);padding:12px 0 0}.research-metrics div{border-bottom:0}.research-figures{grid-template-columns:1fr}.research-figures img{height:auto;max-height:300px}.knowledge-list{grid-template-columns:1fr}.research-next{display:block}.research-next p{margin-top:10px}}
+
+.work-index-link{display:inline-block;margin-top:22px}
