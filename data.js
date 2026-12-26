@@ -16,6 +16,7 @@ window.PROJECTS = [
     blurb: "Handwritten digit recognition with a PyTorch-trained CNN and a C inference backend. The Lab demo visualizes the same pipeline in the browser.",
     tags: ["pytorch", "cnn", "c", "mnist"],
     status: "active",
+    lab: true,
     source: "github.com/sahandkhodayi/Number-Guesser",
     spec: [
       ["input", "28 × 28 grayscale"],
@@ -44,6 +45,7 @@ window.PROJECTS = [
     blurb: "A neural network written with Python and NumPy only — forward pass, backpropagation, and gradient descent, from first principles.",
     tags: ["python", "numpy", "backprop"],
     status: "built",
+    lab: true,
     source: "github.com/sahandkhodayi/NN-s-from-scratch-with-viuals",
     spec: [
       ["language", "Python + NumPy"],
@@ -70,6 +72,7 @@ window.PROJECTS = [
     blurb: "Linear and logistic regression implemented with NumPy, focused on the math behind learning — loss, gradients, and gradient descent.",
     tags: ["python", "numpy", "regression"],
     status: "built",
+    lab: true,
     source: "github.com/sahandkhodayi/Machine-learning-Models",
     spec: [
       ["language", "Python + NumPy"],
@@ -96,6 +99,7 @@ window.PROJECTS = [
     blurb: "A PyTorch network that learns mathematical functions using Fourier-feature inputs. Same architecture, wildly different behaviour on high-frequency targets.",
     tags: ["pytorch", "mlp", "fourier"],
     status: "built",
+    lab: true,
     source: "github.com/sahandkhodayi/Math-Network",
     spec: [
       ["framework", "PyTorch"],
