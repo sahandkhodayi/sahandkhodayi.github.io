@@ -1122,3 +1122,93 @@ html.larp-mode .project-tags span{
 @media(prefers-reduced-motion:reduce){
   #larpy-core-stage[data-state="loading"]:before{animation:none}
 }
+
+
+/* Full-bleed section atmosphere: every section fades into the page at all four edges.
+   The glow is viewport-wide, not clipped to the centered .story-wrap content width. */
+.scroll-story{
+  position:relative;
+  isolation:isolate;
+}
+.story-section{
+  --section-glow:rgba(38,113,153,.105);
+  --section-glow-soft:rgba(38,113,153,.045);
+  --section-rule:rgba(143,190,211,.13);
+  position:relative;
+  isolation:isolate;
+  border-top:0!important;
+  background:transparent!important;
+}
+.story-section::before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  top:0;bottom:0;
+  left:calc((100vw - 100%)/-2);
+  right:calc((100vw - 100%)/-2);
+  pointer-events:none;
+  background:
+    radial-gradient(ellipse 76% 74% at 50% 48%,
+      var(--section-glow) 0%,
+      var(--section-glow-soft) 48%,
+      transparent 100%);
+}
+.story-section::after{
+  content:"";
+  position:absolute;
+  z-index:0;
+  top:0;height:1px;
+  left:calc((100vw - 100%)/-2);
+  right:calc((100vw - 100%)/-2);
+  pointer-events:none;
+  background:linear-gradient(90deg,
+    transparent 0%,
+    var(--section-rule) 12%,
+    var(--section-rule) 88%,
+    transparent 100%);
+}
+.story-section.story-hero::after{display:none}
+
+/* Remove the old one-direction washes; they created the visible left-side block edge. */
+.story-method,.story-research,.story-about{
+  background:transparent!important;
+}
+html.larp-mode .story-section{
+  --section-glow:rgba(136,67,197,.16);
+  --section-glow-soft:rgba(136,67,197,.055);
+  --section-rule:rgba(192,132,252,.15);
+}
+html.larp-mode .story-method,
+html.larp-mode .story-research,
+html.larp-mode .story-about{
+  background:transparent!important;
+}
+
+/* Let rounded surfaces dissolve softly rather than ending in a hard rectangular edge. */
+html.larp-mode .focus-item,
+html.larp-mode .story-project,
+html.larp-mode .featured-project,
+html.larp-mode .research-feature,
+html.larp-mode .cv-story-card{
+  border-radius:20px!important;
+  background:
+    radial-gradient(ellipse 90% 110% at 12% 0%,rgba(124,58,237,.12),transparent 70%),
+    linear-gradient(145deg,rgba(25,10,39,.63),rgba(9,4,16,.20))!important;
+  box-shadow:
+    inset 0 1px 0 rgba(233,213,255,.025),
+    0 14px 40px rgba(0,0,0,.10);
+}
+html.larp-mode .focus-item:hover,
+html.larp-mode .story-project:hover{
+  background:
+    radial-gradient(ellipse 90% 110% at 12% 0%,rgba(147,51,234,.18),transparent 72%),
+    linear-gradient(145deg,rgba(31,12,49,.78),rgba(10,4,18,.28))!important;
+}
+
+/* Tiny screens: keep the heading within the viewport instead of cutting the second line off. */
+@media(max-width:420px){
+  .story-hero-copy h1{font-size:clamp(31px,10.2vw,42px)!important;letter-spacing:-.055em}
+  .story-hero-copy h1 em{overflow-wrap:anywhere}
+  .story-section-head h2{font-size:clamp(28px,9vw,38px)}
+  .story-wrap{width:calc(100% - 32px)!important}
+}
