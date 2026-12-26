@@ -2,63 +2,85 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Sahand Khodayi</title>
-  <meta name="description" content="Sahand Khodayi — AI, ML, math, C, systems. Interactive projects you can play with.">
-  <meta name="theme-color" content="#17120f">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='8' fill='%2317120f'/><text x='50%25' y='60%25' font-family='monospace' font-size='44' fill='%23b8895a' text-anchor='middle'>S</text></svg>">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172832">
+  <meta name="color-scheme" content="dark">
+  <title>LARPSOCIETY — AI / Systems / Experiments</title>
+  <meta name="description" content="A technical field log exploring AI, mathematics, and the systems beneath software through projects and interactive experiments.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="LARPSOCIETY — AI / Systems / Experiments">
+  <meta property="og:description" content="Build things. Understand how they work.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23172832'/%3E%3Cpath d='M7 16h18M16 7v18' stroke='%236bd6e5' stroke-width='2'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="grain"></div>
-  <div class="scanlines"></div>
-  <div class="vignette"></div>
-  <div class="crt"></div>
+  <div class="bg-blobs" aria-hidden="true"></div>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div id="pointerGlow" aria-hidden="true"></div>
+
+  <aside class="rail" aria-label="Site rail">
+    <a class="rail-mark" href="#/" aria-label="LARPSOCIETY home">LS<span>·</span></a>
+    <div class="rail-spine" aria-hidden="true">
+      <span class="line top"></span>
+      <span class="mark">AI / SYSTEMS</span>
+      <span class="line bottom"></span>
+    </div>
+    <a class="rail-social" href="https://github.com/sahandkhodayi" target="_blank" rel="noopener noreferrer">GITHUB ↗</a>
+    <span class="rail-progress" aria-hidden="true"><b id="rail-progress-fill"></b></span>
+  </aside>
 
   <div id="shell" class="shell">
-    <header class="topbar">
-      <a class="logo" href="#/">
-        <span class="logo-normal">SAHAND<span class="logo-dot">●</span>KHODAIE</span>
-        <span class="logo-larp">LARP<span class="logo-dot">●</span>SOCIETY</span>
-      </a>
-      <nav id="nav">
-        <a href="#/lab">lab</a>
-        <a href="#/projects">projects</a>
-        <a href="#/about">about</a>
-        <a href="https://github.com/sahandkhodayi" target="_blank" rel="noopener">github ↗</a>
+    <header class="topbar" role="banner">
+      <a class="logo" href="#/" aria-label="LARPSOCIETY home">LARP<span>·</span>SOCIETY<b>_</b></a>
+      <nav id="nav" aria-label="Primary navigation">
+        <a href="#/lab">Lab</a>
+        <a href="#/projects">Projects</a>
+        <a href="#/about">About</a>
+        <a href="https://github.com/sahandkhodayi" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
       </nav>
       <div class="topbar-right">
-        <button id="hint-btn" class="hint-btn" aria-label="show keyboard shortcuts" title="shortcuts">[?]</button>
-        <span class="clock" id="clock">--:--:--</span>
-        <button id="menu" class="menu" aria-label="menu" aria-expanded="false">≡</button>
+        <button id="hint-btn" class="hint-btn" type="button" aria-label="Show keyboard shortcuts" title="Keyboard shortcuts">?</button>
+        <span class="clock" id="clock" aria-label="Local time">--:--:--</span>
+        <button id="menu" class="menu" type="button" aria-label="Toggle navigation" aria-expanded="false">≡</button>
       </div>
     </header>
 
-    <main id="app"></main>
+    <main id="app" tabindex="-1">
+      <noscript>
+        <section class="wrap no-script">
+          <h1>LARPSOCIETY</h1>
+          <p>Enable JavaScript to explore the projects and interactive lab.</p>
+        </section>
+      </noscript>
+    </main>
 
     <footer>
       <div class="footer-left">
-        <span>build it · break it · understand it</span>
+        <span class="footer-mark">L/S</span>
+        <span>Build it. Break it. Understand it.</span>
       </div>
       <div class="footer-right">
-        <a href="#/about">sahand</a>
-        <a href="https://github.com/sahandkhodayi" target="_blank" rel="noopener">github ↗</a>
+        <a href="#/about">About</a>
+        <a href="https://github.com/sahandkhodayi" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
       </div>
     </footer>
   </div>
 
   <div id="palette" class="palette" hidden>
-    <div class="palette-box" role="dialog" aria-modal="true" aria-label="command palette">
+    <div class="palette-box" role="dialog" aria-modal="true" aria-label="Command palette">
+      <div class="palette-head">
+        <span>QUICK NAVIGATION</span>
+        <kbd>ESC</kbd>
+      </div>
       <div class="palette-bar">
-        <span class="prompt">$</span>
-        <input id="palette-input" placeholder="lab · projects · about · github" autocomplete="off" spellcheck="false">
+        <span class="prompt">⌘</span>
+        <input id="palette-input" placeholder="Search pages and commands..." autocomplete="off" spellcheck="false">
       </div>
       <div id="palette-list" class="palette-list"></div>
       <div class="palette-foot">
-        <span data-act="up">[↑]</span>
-        <span data-act="down">[↓]</span>
-        <span data-act="run">[↵]</span>
-        <button type="button" class="pal-btn" data-act="close">[esc]</button>
+        <span>[↑↓] navigate</span>
+        <span>[↵] open</span>
+        <button type="button" class="pal-btn" data-act="close">close</button>
       </div>
     </div>
   </div>
@@ -74,5 +96,43 @@
   <script src="lab.js"></script>
   <script src="site-fixes.js"></script>
   <script src="console-fun.js"></script>
+  <script>
+    (() => {
+      const railFill = document.getElementById('rail-progress-fill');
+      const menu = document.getElementById('menu');
+      const nav = document.getElementById('nav');
+
+      function updateScrollProgress() {
+        const root = document.documentElement;
+        const max = root.scrollHeight - window.innerHeight;
+        const amount = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+        if (railFill) railFill.style.height = (amount * 100).toFixed(2) + '%';
+      }
+
+      if (menu && nav) {
+        menu.addEventListener('click', () => {
+          const open = nav.classList.toggle('open');
+          menu.setAttribute('aria-expanded', String(open));
+        });
+        nav.addEventListener('click', event => {
+          if (event.target.closest('a')) {
+            nav.classList.remove('open');
+            menu.setAttribute('aria-expanded', 'false');
+          }
+        });
+        document.addEventListener('keydown', event => {
+          if (event.key === 'Escape') {
+            nav.classList.remove('open');
+            menu.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      window.addEventListener('scroll', updateScrollProgress, {passive:true});
+      window.addEventListener('resize', updateScrollProgress);
+      window.addEventListener('load', updateScrollProgress);
+      updateScrollProgress();
+    })();
+  </script>
 </body>
 </html>
