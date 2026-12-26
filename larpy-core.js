@@ -29,6 +29,7 @@
     const resetButton = document.getElementById("larpy-core-reset");
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let renderer = null;
+    let paletteObserver = null;
     let animationId = 0;
     let resizeObserver = null;
     let visibilityObserver = null;
@@ -54,6 +55,7 @@
       controller.destroyed = true;
       stopAnimation();
       resizeObserver?.disconnect();
+      paletteObserver?.disconnect();
       visibilityObserver?.disconnect();
       document.removeEventListener("visibilitychange", visibilityHandler);
       if (renderer) {
@@ -108,6 +110,50 @@
       const coreLight = new THREE.PointLight(0x16b8d5, 8, 5, 2);
       coreLight.position.set(0, 0, 0.3);
       scene.add(coreLight);
+
+      const applyCorePalette = () => {
+        const purple = document.documentElement.classList.contains("larp-mode");
+        const palette = purple ? {
+          hemisphere: 0xe7d5ff, ground: 0x170b28, ambient: 0x9b70c4,
+          rim: 0x9b4de0, top: 0xd8b4fe, core: 0xc084fc,
+          metal: 0x8c4ac4, metalEmissive: 0x3b145c,
+          glow: 0xe9d5ff, glowEmissive: 0x9333ea,
+          crystal: 0xc4a2dc, edge: 0xd8b4fe, innerEdge: 0xa855f7
+        } : {
+          hemisphere: 0xa6d8e7, ground: 0x09131c, ambient: 0x7d9eae,
+          rim: 0x3aaeca, top: 0x9beaff, core: 0x16b8d5,
+          metal: 0x267d91, metalEmissive: 0x063e50,
+          glow: 0x6ce7f7, glowEmissive: 0x19b9d8,
+          crystal: 0x8eabb4, edge: 0x6ed9e9, innerEdge: 0x31bdd7
+        };
+        scene.children.forEach((light) => {
+          if (light.isHemisphereLight) {
+            light.color.setHex(palette.hemisphere);
+            light.groundColor.setHex(palette.ground);
+          } else if (light.isAmbientLight) light.color.setHex(palette.ambient);
+          else if (light.isDirectionalLight && light !== rimLight) light.color.setHex(0xe4f2ff);
+          else if (light === rimLight) light.color.setHex(palette.rim);
+          else if (light === topLight) light.color.setHex(palette.top);
+          else if (light === coreLight) light.color.setHex(palette.core);
+        });
+        cyanMetal.color.setHex(palette.metal);
+        cyanMetal.emissive.setHex(palette.metalEmissive);
+        cyanGlow.color.setHex(palette.glow);
+        cyanGlow.emissive.setHex(palette.glowEmissive);
+        crystalMaterial.color.setHex(palette.crystal);
+        core.children.forEach((part) => {
+          if (part.isLineSegments && part.material && part.material.color) {
+            const geometry = part.geometry;
+            const isInner = geometry.attributes.position.count < 100;
+            part.material.color.setHex(isInner ? palette.innerEdge : palette.edge);
+          }
+        });
+        renderer.render(scene, camera);
+      };
+      paletteObserver = new MutationObserver(applyCorePalette);
+      paletteObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+      applyCorePalette();
+
 
       const root = new THREE.Group();
       scene.add(root);

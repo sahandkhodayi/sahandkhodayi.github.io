@@ -453,7 +453,7 @@ function initExperienceControls(){
 
   autoGlitchTimer=window.setInterval(()=>{
     if(!document.hidden)triggerGlitch(false);
-  },60000);
+  },30000);
   window.addEventListener("pagehide",()=>{
     if(transitionFrame)cancelAnimationFrame(transitionFrame);
     window.clearInterval(autoGlitchTimer);
