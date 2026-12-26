@@ -86,6 +86,7 @@ var hash=location.hash||"#/";
 if(hash.charAt(0)==="#"&&hash.indexOf("#/")!==0&&hash.length>1){
 var sectionId=decodeURIComponent(hash.slice(1));
 if(app.dataset.view!=="home"){app.innerHTML=Home();app.dataset.view="home";document.title="LARPSOCIETY — Sahand Khodayi";observe();initStoryScroll();}
+if(window.initLarpyCore)window.initLarpyCore();
 closeMenu();
 requestAnimationFrame(function(){var el=document.getElementById(sectionId);if(el)el.scrollIntoView({behavior:window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});});
 return;
@@ -93,6 +94,7 @@ return;
 var r=hash.replace(/^#\/?/,"").split("/"),page=r[0]||"home",s=r[1]||"";
 if(page==="projects"&&s)app.innerHTML=Detail(s);else app.innerHTML=({home:Home,research:Research,projects:Projects,about:About,cv:CV}[page]||Home)();
 app.dataset.view=page;
+if(window.initLarpyCore)window.initLarpyCore();
 document.title=page==="projects"&&s?((P.find(function(p){return p.slug===s;})||{}).title||"Project")+" — LARPSOCIETY":({home:"LARPSOCIETY — Sahand Khodayi",projects:"Selected Work — LARPSOCIETY",about:"About — LARPSOCIETY",cv:"CV — Sahand Khodayi",research:"Research — Sahand Khodayi"}[page]||"LARPSOCIETY");
 window.scrollTo({top:0,behavior:"auto"});closeMenu();observe();
 if(page==="home")initStoryScroll();
