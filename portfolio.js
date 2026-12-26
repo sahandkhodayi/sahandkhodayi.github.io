@@ -81,12 +81,23 @@ links.forEach(function(a){var active=a.getAttribute("href")==="#"+current;a.clas
 if(!window._storyScrollBound){window.addEventListener("scroll",function(){if(window._storyScrollUpdate)window._storyScrollUpdate();},{passive:true});window.addEventListener("resize",function(){if(window._storyScrollUpdate)window._storyScrollUpdate();});window._storyScrollBound=true;}
 window._storyScrollUpdate=update;update();
 }
+function syncRouteNavigation(page){
+  var links=Array.from(document.querySelectorAll("#nav a"));
+  links.forEach(function(link){
+    var route=link.getAttribute("data-route-link");
+    var active=route===page&&page!=="home";
+    link.classList.toggle("active",active);
+    if(active)link.setAttribute("aria-current","page");
+    else if(route)link.removeAttribute("aria-current");
+  });
+}
 function render(){
 var hash=location.hash||"#/";
 if(hash.charAt(0)==="#"&&hash.indexOf("#/")!==0&&hash.length>1){
 var sectionId=decodeURIComponent(hash.slice(1));
 if(app.dataset.view!=="home"){app.innerHTML=Home();app.dataset.view="home";document.title="LARPSOCIETY — Sahand Khodayi";observe();initStoryScroll();}
 if(window.initLarpyCore)window.initLarpyCore();
+syncRouteNavigation("home");
 closeMenu();
 requestAnimationFrame(function(){var el=document.getElementById(sectionId);if(el)el.scrollIntoView({behavior:window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});});
 return;
@@ -96,7 +107,9 @@ if(page==="projects"&&s)app.innerHTML=Detail(s);else app.innerHTML=({home:Home,r
 app.dataset.view=page;
 if(window.initLarpyCore)window.initLarpyCore();
 document.title=page==="projects"&&s?((P.find(function(p){return p.slug===s;})||{}).title||"Project")+" — LARPSOCIETY":({home:"LARPSOCIETY — Sahand Khodayi",projects:"Selected Work — LARPSOCIETY",about:"About — LARPSOCIETY",cv:"CV — Sahand Khodayi",research:"Research — Sahand Khodayi"}[page]||"LARPSOCIETY");
-window.scrollTo({top:0,behavior:window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});closeMenu();observe();
+syncRouteNavigation(page);
+window.scrollTo({top:0,behavior:window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+closeMenu();observe();
 if(page==="home")initStoryScroll();
 var pr=document.getElementById("print-cv");if(pr)pr.addEventListener("click",function(){window.print();});
 }
