@@ -7,7 +7,7 @@ The project covers and research figures in `project-assets/` are copied from the
 - `larpy-icon.png` — `L.A.R.P.Y/assets/icon.png`
 - `black-hole-*.png` — `Black-Hole` outputs and `docs/research/figures/`
 - `nn-from-scratch-gui.jpg` — `NN-s-from-scratch-with-viuals/assets/gui2.jpg`
-- `number-guesser.jpg` — `Number-Guesser/assets/screenshot.png`
+- `number-guesser-demo.gif` — `Number-Guesser/assets/demo.gif`
 - `ml-models-graph.png` — `Machine-learning-Models/assets/Graph.png`
 
 Math Network uses the existing experiment screenshot and recording in `math-network/`. System Journey has no screenshot assets in its repository, so the portfolio uses a small text view of its actual repository structure instead of inventing a screenshot.
